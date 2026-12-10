@@ -1,0 +1,5 @@
+camera functions that begin a function in BTTL: 156 of 156
+camera dispatch-table entries that point at a known camera function: 112 of 112
+battle viewport setup (BTTL 0x800c76a0): display width 320 True, projection plane 320 True, VSync mode 3 True
+MAIN 0x8001890c (each battle frame) calls the camera update 0x800d8f10 first: True
+camera script: 237 routines in its table

@@ -1,0 +1,24 @@
+The Shack - Dragon Campaign 4.23.7 - Windows launch report
+
+
+Microsoft Windows [Version 10.0.26300.10248]
+app\Battle.cs(751,117): warning CS0414: The field 'Battle.cueSquareStart' is assigned but its value is never used
+app\Title.cs(75,64): warning CS0414: The field 'TitleScreen.aboutItem' is assigned but its value is never used
+app\BattleScripts.cs(52,29): warning CS0649: Field 'BattleScripts.Trace' is never assigned to, and will always have its default value null
+app\ScriptVm.cs(37,49): warning CS0649: Field 'ScriptVm.OpTrace' is never assigned to, and will always have its default value null
+app\Psx.cs(26,36): warning CS0649: Field 'Psx.IoRead' is never assigned to, and will always have its default value null
+app\Psx.cs(27,38): warning CS0649: Field 'Psx.IoWrite' is never assigned to, and will always have its default value null
+app\Psx.cs(69,32): warning CS0649: Field 'Psx.Router' is never assigned to, and will always have its default value null
+app\Psx.cs(70,27): warning CS0649: Field 'Psx.Watch' is never assigned to, and will always have its default value null
+app\Psx.cs(71,18): warning CS0649: Field 'Psx.Slot1' is never assigned to, and will always have its default value 0
+app\Psx.cs(71,25): warning CS0649: Field 'Psx.Slot2' is never assigned to, and will always have its default value 0
+app\Psx.cs(73,31): warning CS0649: Field 'Psx.BiosCall' is never assigned to, and will always have its default value null
+app\Psx.cs(78,32): warning CS0649: Field 'Psx.SyscallHandler' is never assigned to, and will always have its default value null
+app\Psx.cs(88,26): warning CS0649: Field 'Psx.Interrupt' is never assigned to, and will always have its default value null
+12:14:01 Old Guard 4.23.7; image=384x256; viewport={Width=1152, Height=800}; maps=40,41,42,43 from disc 1 (Maps.bin); models=Cast.bin
+12:15:02 Entered map 41 (The path outside)
+12:15:09 Clasp: Rose to (11, -123), walk 0.60 s
+12:15:23 Encounter on map 41: formation 18
+12:16:11 Battle ended: Won
+12:16:14 Menu opened on map 41
+12:16:22 Window closed.

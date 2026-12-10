@@ -1,0 +1,30 @@
+THE SHACK  |  PRAIRIE SHACK 1.1
+Windows 10/11 x64, .NET Framework 4.x. Extract the entire ZIP to a writable
+folder and open Launch-Shack.bat. Use that launcher for each phase.
+
+Play as Dart in the retail Prairie shack. Shana stands to the left and Lavitz
+to the right. Arrows/WASD move, E begins a conversation, Enter sends, and Esc
+ends the exchange. Reset clears both histories and restores starting positions.
+Gemma generates new classroom dialogue. Each character retains four exchanges.
+
+The launcher compiles the game locally, checks the configured GGUF, locates
+llama-server, and starts a private loopback instance. If needed, it downloads
+the official llama.cpp b11887 Windows x64 CPU archive, validates its pinned
+SHA-256, and caches the runtime under LocalAppData. First setup can require
+internet. Subsequent launches reuse the runtime. The initial CPU baseline
+makes timing comparable; a large model can take a while. First launch also
+runs a live inference probe. No Ollama installation or account is used.
+
+The model stays at its supplied path on this PC. The disc is not required to
+launch this build. Source: US retail Disc 1, SCUS_944.91,
+BIN SHA-256 049393ab69cfd66a12750158098358e8735628a75e2c517e0336e55bbcb67848.
+The scene uses field 41, DRGN21.BIN archive entries 127 and 128. Background
+tiles were assembled from the location's texture and placement records.
+The figures are prerendered from the field meshes, poses and texture pages.
+Movement bounds are hand-authored for the demo. The retail interior was
+verified; equivalence to the promotional demo disc has not been established.
+
+Open report shows Shack-Report.txt next to Launch-Shack.bat. Attach that
+one file in chat after a failure, before launching again. It includes
+build errors, startup diagnostics, and request timings. Player dialogue
+is kept in session memory. No automatic reporting service is used.

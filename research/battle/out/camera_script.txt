@@ -1,0 +1,3497 @@
+; DRGN1 file 401: the battle camera script. Any script asks for camera N by writing N to var[44]; this script
+; then runs routine N every frame (its main loop at 0x40). Most routines step through stages: var[88] is the
+; stage, a routine increments it when a stage is done. 237 routines, table at 0x9764.
+; var[59] = the combatant taking its turn, var[80] = the combatant the camera follows, var[81] = the target.
+; Coordinates are 8-bit fixed point (divide by 256); angles are 4096 to a turn.
+L00040:
+  00040  call 32 scriptResetCameraMovement 
+L00044:
+  00044  jmp_cmp == -1, var[44], @0xa4
+  00058  mov var[44], stor[8]
+  00064  mov -1, var[44]
+  00074  mov 0, stor[9]
+  00084  mov 0, var[88]
+  00094  mov 0, var[89]
+L000a4:
+  000a4  gosub_table stor[8], @0x9764
+  000b0  yield 
+  000b4  jmp @0x44
+L000c0:  ; camera 0
+  000c0  return 
+L000c4:
+  000c4  entry 0 -> L009f0
+  000c8  entry 1 -> L01fac
+  000cc  entry 2 -> L03cb0
+L000d0:  ; camera 1
+  000d0  mov var[88], stor[18]
+  000dc  debug96 /5 4, var[88]
+  000ec  gosub_table stor[18], @0xc4
+  000f8  return 
+L000fc:
+  000fc  entry 0 -> L009c8
+  00100  entry 1 -> L02198
+  00104  entry 2 -> L03c04
+L00108:  ; camera 2
+  00108  mov var[88], stor[18]
+  00114  debug96 /5 4, var[88]
+  00124  gosub_table stor[18], @0xfc
+  00130  return 
+L00134:
+  00134  entry 0 -> L009c8
+  00138  entry 1 -> L023b8
+  0013c  entry 2 -> L03c04
+L00140:  ; camera 3
+  00140  mov var[88], stor[18]
+  0014c  debug96 /5 4, var[88]
+  0015c  gosub_table stor[18], @0x134
+  00168  return 
+L0016c:
+  0016c  entry 0 -> L009c8
+  00170  entry 1 -> L025c8
+  00174  entry 2 -> L03c04
+L00178:  ; camera 4
+  00178  mov var[88], stor[18]
+  00184  debug96 /5 3, var[88]
+  00194  gosub_table stor[18], @0x16c
+  001a0  return 
+L001a4:
+  001a4  entry 0 -> L009c8
+  001a8  entry 1 -> L0280c
+  001ac  entry 2 -> L03c04
+L001b0:  ; camera 5
+  001b0  mov var[88], stor[18]
+  001bc  debug96 /5 4, var[88]
+  001cc  gosub_table stor[18], @0x1a4
+  001d8  return 
+L001dc:
+  001dc  entry 0 -> L009f0
+  001e0  entry 1 -> L02a90
+  001e4  entry 2 -> L03cb0
+L001e8:  ; camera 6
+  001e8  mov var[88], stor[18]
+  001f4  debug96 /5 4, var[88]
+  00204  gosub_table stor[18], @0x1dc
+  00210  return 
+L00214:
+  00214  entry 0 -> L010b8
+  00218  entry 1 -> L01fac
+  0021c  entry 2 -> L03cb0
+L00220:  ; camera 7
+  00220  mov var[88], stor[18]
+  0022c  debug96 /5 4, var[88]
+  0023c  gosub_table stor[18], @0x214
+  00248  return 
+L0024c:
+  0024c  entry 0 -> L01090
+  00250  entry 1 -> L02198
+  00254  entry 2 -> L03c04
+L00258:  ; camera 8
+  00258  mov var[88], stor[18]
+  00264  debug96 /5 3, var[88]
+  00274  gosub_table stor[18], @0x24c
+  00280  return 
+L00284:
+  00284  entry 0 -> L01090
+  00288  entry 1 -> L023b8
+  0028c  entry 2 -> L03c04
+L00290:  ; camera 9
+  00290  mov var[88], stor[18]
+  0029c  debug96 /5 4, var[88]
+  002ac  gosub_table stor[18], @0x284
+  002b8  return 
+L002bc:
+  002bc  entry 0 -> L01090
+  002c0  entry 1 -> L025c8
+  002c4  entry 2 -> L03c04
+L002c8:  ; camera 10
+  002c8  mov var[88], stor[18]
+  002d4  debug96 /5 4, var[88]
+  002e4  gosub_table stor[18], @0x2bc
+  002f0  return 
+L002f4:
+  002f4  entry 0 -> L01090
+  002f8  entry 1 -> L0280c
+  002fc  entry 2 -> L03c04
+L00300:  ; camera 11
+  00300  mov var[88], stor[18]
+  0030c  debug96 /5 4, var[88]
+  0031c  gosub_table stor[18], @0x2f4
+  00328  return 
+L0032c:
+  0032c  entry 0 -> L010b8
+  00330  entry 1 -> L02a90
+  00334  entry 2 -> L03cb0
+L00338:  ; camera 12
+  00338  mov var[88], stor[18]
+  00344  debug96 /5 3, var[88]
+  00354  gosub_table stor[18], @0x32c
+  00360  return 
+L00364:
+  00364  entry 0 -> L01360
+  00368  entry 1 -> L01fac
+  0036c  entry 2 -> L03cb0
+L00370:  ; camera 13
+  00370  mov var[88], stor[18]
+  0037c  debug96 /5 4, var[88]
+  0038c  gosub_table stor[18], @0x364
+  00398  return 
+L0039c:
+  0039c  entry 0 -> L01338
+  003a0  entry 1 -> L02198
+  003a4  entry 2 -> L03c04
+L003a8:  ; camera 14
+  003a8  mov var[88], stor[18]
+  003b4  debug96 /5 4, var[88]
+  003c4  gosub_table stor[18], @0x39c
+  003d0  return 
+L003d4:
+  003d4  entry 0 -> L01338
+  003d8  entry 1 -> L023b8
+  003dc  entry 2 -> L03c04
+L003e0:  ; camera 15
+  003e0  mov var[88], stor[18]
+  003ec  debug96 /5 4, var[88]
+  003fc  gosub_table stor[18], @0x3d4
+  00408  return 
+L0040c:
+  0040c  entry 0 -> L01338
+  00410  entry 1 -> L025c8
+  00414  entry 2 -> L03c04
+L00418:  ; camera 16
+  00418  mov var[88], stor[18]
+  00424  debug96 /5 3, var[88]
+  00434  gosub_table stor[18], @0x40c
+  00440  return 
+L00444:
+  00444  entry 0 -> L01338
+  00448  entry 1 -> L0280c
+  0044c  entry 2 -> L03c04
+L00450:  ; camera 17
+  00450  mov var[88], stor[18]
+  0045c  debug96 /5 3, var[88]
+  0046c  gosub_table stor[18], @0x444
+  00478  return 
+L0047c:
+  0047c  entry 0 -> L01360
+  00480  entry 1 -> L02a90
+  00484  entry 2 -> L03cb0
+L00488:  ; camera 18
+  00488  mov var[88], stor[18]
+  00494  debug96 /5 3, var[88]
+  004a4  gosub_table stor[18], @0x47c
+  004b0  return 
+L004b4:
+  004b4  entry 0 -> L01504
+  004b8  entry 1 -> L01fac
+  004bc  entry 2 -> L03cb0
+L004c0:  ; camera 19
+  004c0  mov var[88], stor[18]
+  004cc  debug96 /5 3, var[88]
+  004dc  gosub_table stor[18], @0x4b4
+  004e8  return 
+L004ec:
+  004ec  entry 0 -> L014dc
+  004f0  entry 1 -> L02198
+  004f4  entry 2 -> L03c04
+L004f8:  ; camera 20
+  004f8  mov var[88], stor[18]
+  00504  debug96 /5 3, var[88]
+  00514  gosub_table stor[18], @0x4ec
+  00520  return 
+L00524:
+  00524  entry 0 -> L014dc
+  00528  entry 1 -> L023b8
+  0052c  entry 2 -> L03c04
+L00530:  ; camera 21
+  00530  mov var[88], stor[18]
+  0053c  debug96 /5 3, var[88]
+  0054c  gosub_table stor[18], @0x524
+  00558  return 
+L0055c:
+  0055c  entry 0 -> L014dc
+  00560  entry 1 -> L025c8
+  00564  entry 2 -> L03c04
+L00568:  ; camera 22
+  00568  mov var[88], stor[18]
+  00574  debug96 /5 3, var[88]
+  00584  gosub_table stor[18], @0x55c
+  00590  return 
+L00594:
+  00594  entry 0 -> L014dc
+  00598  entry 1 -> L0280c
+  0059c  entry 2 -> L03c04
+L005a0:  ; camera 23
+  005a0  mov var[88], stor[18]
+  005ac  debug96 /5 3, var[88]
+  005bc  gosub_table stor[18], @0x594
+  005c8  return 
+L005cc:
+  005cc  entry 0 -> L01504
+  005d0  entry 1 -> L02a90
+  005d4  entry 2 -> L03cb0
+L005d8:  ; camera 24
+  005d8  mov var[88], stor[18]
+  005e4  debug96 /5 3, var[88]
+  005f4  gosub_table stor[18], @0x5cc
+  00600  return 
+L00604:
+  00604  entry 0 -> L01834
+  00608  entry 1 -> L01fac
+  0060c  entry 2 -> L03cb0
+L00610:  ; camera 25
+  00610  mov var[88], stor[18]
+  0061c  debug96 /5 3, var[88]
+  0062c  gosub_table stor[18], @0x604
+  00638  return 
+L0063c:
+  0063c  entry 0 -> L0180c
+  00640  entry 1 -> L02198
+  00644  entry 2 -> L03c04
+L00648:  ; camera 26
+  00648  mov var[88], stor[18]
+  00654  debug96 /5 3, var[88]
+  00664  gosub_table stor[18], @0x63c
+  00670  return 
+L00674:
+  00674  entry 0 -> L0180c
+  00678  entry 1 -> L023b8
+  0067c  entry 2 -> L03c04
+L00680:  ; camera 27
+  00680  mov var[88], stor[18]
+  0068c  debug96 /5 3, var[88]
+  0069c  gosub_table stor[18], @0x674
+  006a8  return 
+L006ac:
+  006ac  entry 0 -> L0180c
+  006b0  entry 1 -> L025c8
+  006b4  entry 2 -> L03c04
+L006b8:  ; camera 28
+  006b8  mov var[88], stor[18]
+  006c4  debug96 /5 3, var[88]
+  006d4  gosub_table stor[18], @0x6ac
+  006e0  return 
+L006e4:
+  006e4  entry 0 -> L0180c
+  006e8  entry 1 -> L0280c
+  006ec  entry 2 -> L03c04
+L006f0:  ; camera 29
+  006f0  mov var[88], stor[18]
+  006fc  debug96 /5 3, var[88]
+  0070c  gosub_table stor[18], @0x6e4
+  00718  return 
+L0071c:
+  0071c  entry 0 -> L01834
+  00720  entry 1 -> L02a90
+  00724  entry 2 -> L03cb0
+L00728:  ; camera 30
+  00728  mov var[88], stor[18]
+  00734  debug96 /5 3, var[88]
+  00744  gosub_table stor[18], @0x71c
+  00750  return 
+L00754:
+  00754  entry 0 -> L010b8
+  00758  entry 1 -> L02ea8
+  0075c  entry 2 -> L03cb0
+L00760:  ; camera 31
+  00760  mov var[88], stor[18]
+  0076c  debug96 /5 4, var[88]
+  0077c  gosub_table stor[18], @0x754
+  00788  return 
+L0078c:
+  0078c  entry 0 -> L01c98
+  00790  entry 1 -> L03498
+  00794  entry 2 -> L03cb0
+L00798:  ; camera 32
+  00798  mov var[88], stor[18]
+  007a4  debug96 /5 4, var[88]
+  007b4  gosub_table stor[18], @0x78c
+  007c0  return 
+L007c4:
+  007c4  entry 0 -> L01834
+  007c8  entry 1 -> L031fc
+  007cc  entry 2 -> L03cb0
+L007d0:  ; camera 228
+  007d0  mov var[88], stor[18]
+  007dc  debug96 /5 4, var[88]
+  007ec  gosub_table stor[18], @0x7c4
+  007f8  return 
+L007fc:
+  007fc  entry 0 -> L01e14
+  00800  entry 1 -> L035ec
+  00804  entry 2 -> L03cb0
+L00808:  ; camera 229
+  00808  mov var[88], stor[18]
+  00814  debug96 /5 4, var[88]
+  00824  gosub_table stor[18], @0x7fc
+  00830  return 
+L00834:
+  00834  entry 0 -> L01360
+  00838  entry 1 -> L03798
+  0083c  entry 2 -> L03cb0
+L00840:  ; camera 230
+  00840  mov var[88], stor[18]
+  0084c  debug96 /5 4, var[88]
+  0085c  gosub_table stor[18], @0x834
+  00868  return 
+L0086c:
+  0086c  entry 0 -> L010b8
+  00870  entry 1 -> L03a28
+  00874  entry 2 -> L03cb0
+L00878:  ; camera 231
+  00878  mov var[88], stor[18]
+  00884  debug96 /5 4, var[88]
+  00894  gosub_table stor[18], @0x86c
+  008a0  return 
+L008a4:
+  008a4  entry 0 -> L01b28
+  008a8  entry 1 -> L02198
+  008ac  entry 2 -> L03cb0
+L008b0:  ; camera 232
+  008b0  mov var[88], stor[18]
+  008bc  debug96 /5 4, var[88]
+  008cc  gosub_table stor[18], @0x8a4
+  008d8  return 
+L008dc:
+  008dc  entry 0 -> L01b28
+  008e0  entry 1 -> L023b8
+  008e4  entry 2 -> L03cb0
+L008e8:  ; camera 233
+  008e8  mov var[88], stor[18]
+  008f4  debug96 /5 4, var[88]
+  00904  gosub_table stor[18], @0x8dc
+  00910  return 
+L00914:
+  00914  entry 0 -> L01b28
+  00918  entry 1 -> L025c8
+  0091c  entry 2 -> L03cb0
+L00920:  ; camera 234
+  00920  mov var[88], stor[18]
+  0092c  debug96 /5 4, var[88]
+  0093c  gosub_table stor[18], @0x914
+  00948  return 
+L0094c:
+  0094c  entry 0 -> L019b0
+  00950  entry 1 -> L02a90
+  00954  entry 2 -> L03cb0
+L00958:  ; camera 235
+  00958  mov var[88], stor[18]
+  00964  debug96 /5 4, var[88]
+  00974  gosub_table stor[18], @0x94c
+  00980  return 
+L00984:
+  00984  entry 0 -> L019b0
+  00988  entry 1 -> L01fac
+  0098c  entry 2 -> L03cb0
+L00990:  ; camera 236
+  00990  mov var[88], stor[18]
+  0099c  debug96 /5 4, var[88]
+  009ac  gosub_table stor[18], @0x984
+  009b8  return 
+L009bc:
+  009bc  entry 0 -> L00a0c
+  009c0  entry 1 -> L00a8c
+  009c4  entry 2 -> L00ac4
+L009c8:
+  009c8  mov var[89], stor[18]
+  009d4  gosub_table stor[18], @0x9bc
+  009e0  return 
+L009e4:
+  009e4  entry 0 -> L00a0c
+  009e8  entry 1 -> L00a8c
+  009ec  entry 2 -> L00da4
+L009f0:
+  009f0  mov var[89], stor[18]
+  009fc  gosub_table stor[18], @0x9e4
+  00a08  return 
+L00a0c:
+  00a0c  call 33 scriptCameraSetViewpoint 0, 1024000, -1280000, -1024000, 0
+  00a30  call 34 scriptCameraSetRefpoint 0, -1024000, -1280000, 1024000, 0
+  00a54  mov -18, stor[21]
+  00a64  mov 30, stor[22]
+  00a74  mov 30, stor[28]
+  00a80  incr var[89]
+  00a88  return 
+L00a8c:
+  00a8c  mov var[58], stor[23]
+  00a98  and 1, stor[23]
+  00aa8  jmp_cmp0 != stor[23], @0xab8
+  00ab4  return 
+L00ab8:
+  00ab8  incr var[89]
+  00ac0  return 
+L00ac4:
+  00ac4  call 42 scriptCalculateCameraValue 0, 1, 0, var[59], stor[10]
+  00adc  call 42 scriptCalculateCameraValue 0, 1, 1, var[59], stor[11]
+  00af4  call 42 scriptCalculateCameraValue 0, 1, 2, var[59], stor[12]
+  00b0c  add stor[21], stor[10]
+  00b18  shl 8, stor[10]
+  00b24  shl 8, stor[11]
+  00b30  shl 8, stor[12]
+  00b3c  call 33 scriptCameraSetViewpoint 1, stor[10], stor[11], stor[12], 0
+  00b54  call 42 scriptCalculateCameraValue 0, 0, 1, var[59], stor[11]
+  00b6c  jmp_cmp <= -1000, stor[11], @0xc10
+  00b80  call 42 scriptCalculateCameraValue 0, 0, 0, var[59], stor[10]
+  00b98  call 42 scriptCalculateCameraValue 0, 0, 1, var[59], stor[11]
+  00bb0  call 42 scriptCalculateCameraValue 0, 0, 2, var[59], stor[12]
+  00bc8  add stor[22], stor[11]
+  00bd4  shl 8, stor[10]
+  00be0  shl 8, stor[11]
+  00bec  shl 8, stor[12]
+  00bf8  call 33 scriptCameraSetViewpoint 0, stor[10], stor[11], stor[12], 0
+L00c10:
+  00c10  call 42 scriptCalculateCameraValue 1, 1, 0, var[59], stor[10]
+  00c28  call 42 scriptCalculateCameraValue 1, 1, 1, var[59], stor[11]
+  00c40  call 42 scriptCalculateCameraValue 1, 1, 2, var[59], stor[12]
+  00c58  add stor[21], stor[10]
+  00c64  shl 8, stor[10]
+  00c70  shl 8, stor[11]
+  00c7c  shl 8, stor[12]
+  00c88  call 34 scriptCameraSetRefpoint 1, stor[10], stor[11], stor[12], 0
+  00ca0  call 42 scriptCalculateCameraValue 1, 0, 1, var[59], stor[11]
+  00cb8  jmp_cmp <= -1000, stor[11], @0xd5c
+  00ccc  call 42 scriptCalculateCameraValue 1, 0, 0, var[59], stor[10]
+  00ce4  call 42 scriptCalculateCameraValue 1, 0, 1, var[59], stor[11]
+  00cfc  call 42 scriptCalculateCameraValue 1, 0, 2, var[59], stor[12]
+  00d14  add stor[22], stor[11]
+  00d20  shl 8, stor[10]
+  00d2c  shl 8, stor[11]
+  00d38  shl 8, stor[12]
+  00d44  call 34 scriptCameraSetRefpoint 0, stor[10], stor[11], stor[12], 0
+L00d5c:
+  00d5c  mov var[58], stor[23]
+  00d68  and 4, stor[23]
+  00d78  jmp_cmp0 != stor[23], @0xd88
+  00d84  return 
+L00d88:
+  00d88  mov 0, var[89]
+  00d98  incr var[88]
+  00da0  return 
+L00da4:
+  00da4  call 42 scriptCalculateCameraValue 0, 1, 0, var[59], stor[10]
+  00dbc  call 42 scriptCalculateCameraValue 0, 1, 1, var[59], stor[11]
+  00dd4  call 42 scriptCalculateCameraValue 0, 1, 2, var[59], stor[12]
+  00dec  add stor[21], stor[10]
+  00df8  shl 8, stor[10]
+  00e04  shl 8, stor[11]
+  00e10  shl 8, stor[12]
+  00e1c  call 33 scriptCameraSetViewpoint 1, stor[10], stor[11], stor[12], 0
+  00e34  call 42 scriptCalculateCameraValue 0, 0, 1, var[59], stor[11]
+  00e4c  jmp_cmp <= -1000, stor[11], @0xef0
+  00e60  call 42 scriptCalculateCameraValue 0, 0, 0, var[59], stor[10]
+  00e78  call 42 scriptCalculateCameraValue 0, 0, 1, var[59], stor[11]
+  00e90  call 42 scriptCalculateCameraValue 0, 0, 2, var[59], stor[12]
+  00ea8  add stor[22], stor[11]
+  00eb4  shl 8, stor[10]
+  00ec0  shl 8, stor[11]
+  00ecc  shl 8, stor[12]
+  00ed8  call 33 scriptCameraSetViewpoint 0, stor[10], stor[11], stor[12], 0
+L00ef0:
+  00ef0  call 42 scriptCalculateCameraValue 1, 1, 0, var[59], stor[10]
+  00f08  call 42 scriptCalculateCameraValue 1, 1, 1, var[59], stor[11]
+  00f20  call 42 scriptCalculateCameraValue 1, 1, 2, var[59], stor[12]
+  00f38  add stor[21], stor[10]
+  00f44  shl 8, stor[10]
+  00f50  shl 8, stor[11]
+  00f5c  shl 8, stor[12]
+  00f68  call 34 scriptCameraSetRefpoint 1, stor[10], stor[11], stor[12], 0
+  00f80  call 42 scriptCalculateCameraValue 1, 0, 1, var[59], stor[11]
+  00f98  jmp_cmp <= -1000, stor[11], @0x103c
+  00fac  call 42 scriptCalculateCameraValue 1, 0, 0, var[59], stor[10]
+  00fc4  call 42 scriptCalculateCameraValue 1, 0, 1, var[59], stor[11]
+  00fdc  call 42 scriptCalculateCameraValue 1, 0, 2, var[59], stor[12]
+  00ff4  add stor[22], stor[11]
+  01000  shl 8, stor[10]
+  0100c  shl 8, stor[11]
+  01018  shl 8, stor[12]
+  01024  call 34 scriptCameraSetRefpoint 0, stor[10], stor[11], stor[12], 0
+L0103c:
+  0103c  mov var[58], stor[23]
+  01048  and 8, stor[23]
+  01058  jmp_cmp0 != stor[23], @0x1068
+  01064  return 
+L01068:
+  01068  mov 0, var[89]
+  01078  incr var[88]
+  01080  return 
+L01084:
+  01084  entry 0 -> L010d4
+  01088  entry 1 -> L01144
+  0108c  entry 2 -> L0117c
+L01090:
+  01090  mov var[89], stor[18]
+  0109c  gosub_table stor[18], @0x1084
+  010a8  return 
+L010ac:
+  010ac  entry 0 -> L010d4
+  010b0  entry 1 -> L01144
+  010b4  entry 2 -> L01254
+L010b8:
+  010b8  mov var[89], stor[18]
+  010c4  gosub_table stor[18], @0x10ac
+  010d0  return 
+L010d4:
+  010d4  call 33 scriptCameraSetViewpoint 1, 0, 129536, 7014400, 0
+  010f0  call 34 scriptCameraSetRefpoint 0, 0, 0, 0, 0
+  0111c  mov 18, stor[21]
+  0112c  mov 30, stor[24]
+  01138  incr var[89]
+  01140  return 
+L01144:
+  01144  mov var[58], stor[23]
+  01150  and 1, stor[23]
+  01160  jmp_cmp0 != stor[23], @0x1170
+  0116c  return 
+L01170:
+  01170  incr var[89]
+  01178  return 
+L0117c:
+  0117c  call 42 scriptCalculateCameraValue 0, 1, 0, var[59], stor[10]
+  01194  call 42 scriptCalculateCameraValue 0, 1, 1, var[59], stor[11]
+  011ac  call 42 scriptCalculateCameraValue 0, 1, 2, var[59], stor[12]
+  011c4  add stor[21], stor[10]
+  011d0  shl 8, stor[10]
+  011dc  shl 8, stor[11]
+  011e8  shl 8, stor[12]
+  011f4  call 33 scriptCameraSetViewpoint 1, stor[10], stor[11], stor[12], 0
+  0120c  mov var[58], stor[23]
+  01218  and 4, stor[23]
+  01228  jmp_cmp0 != stor[23], @0x1238
+  01234  return 
+L01238:
+  01238  mov 0, var[89]
+  01248  incr var[88]
+  01250  return 
+L01254:
+  01254  call 42 scriptCalculateCameraValue 0, 1, 0, var[59], stor[10]
+  0126c  call 42 scriptCalculateCameraValue 0, 1, 1, var[59], stor[11]
+  01284  call 42 scriptCalculateCameraValue 0, 1, 2, var[59], stor[12]
+  0129c  add stor[21], stor[10]
+  012a8  shl 8, stor[10]
+  012b4  shl 8, stor[11]
+  012c0  shl 8, stor[12]
+  012cc  call 33 scriptCameraSetViewpoint 1, stor[10], stor[11], stor[12], 0
+  012e4  mov var[58], stor[23]
+  012f0  and 8, stor[23]
+  01300  jmp_cmp0 != stor[23], @0x1310
+  0130c  return 
+L01310:
+  01310  mov 0, var[89]
+  01320  incr var[88]
+  01328  return 
+L0132c:
+  0132c  entry 0 -> L0137c
+  01330  entry 1 -> L013d0
+  01334  entry 2 -> L01440
+L01338:
+  01338  mov var[89], stor[18]
+  01344  gosub_table stor[18], @0x132c
+  01350  return 
+L01354:
+  01354  entry 0 -> L0137c
+  01358  entry 1 -> L013d0
+  0135c  entry 2 -> L01488
+L01360:
+  01360  mov var[89], stor[18]
+  0136c  gosub_table stor[18], @0x1354
+  01378  return 
+L0137c:
+  0137c  call 33 scriptCameraSetViewpoint 0, -1612800, 256000, -4515840, 0
+  0139c  call 34 scriptCameraSetRefpoint 0, 0, -512000, 0, 0
+  013b8  mov 30, stor[24]
+  013c4  incr var[89]
+  013cc  return 
+L013d0:
+  013d0  mov var[58], stor[23]
+  013dc  and 1, stor[23]
+  013ec  jmp_cmp0 != stor[23], @0x13fc
+  013f8  return 
+L013fc:
+  013fc  call 35 scriptCameraMoveViewpoint 1, 547840, 88576, 4515840, 0, 120, 5, 0
+  01434  incr var[89]
+  0143c  return 
+L01440:
+  01440  mov var[58], stor[23]
+  0144c  and 4, stor[23]
+  0145c  jmp_cmp0 != stor[23], @0x146c
+  01468  return 
+L0146c:
+  0146c  mov 0, var[89]
+  0147c  incr var[88]
+  01484  return 
+L01488:
+  01488  mov var[58], stor[23]
+  01494  and 8, stor[23]
+  014a4  jmp_cmp0 != stor[23], @0x14b4
+  014b0  return 
+L014b4:
+  014b4  mov 0, var[89]
+  014c4  incr var[88]
+  014cc  return 
+L014d0:
+  014d0  entry 0 -> L01540
+  014d4  entry 1 -> L01618
+  014d8  entry 2 -> L01650
+L014dc:
+  014dc  mov var[89], stor[18]
+  014e8  gosub_table stor[18], @0x14d0
+  014f4  return 
+L014f8:
+  014f8  entry 0 -> L01540
+  014fc  entry 1 -> L01618
+  01500  entry 2 -> L01728
+L01504:
+  01504  mov var[89], stor[18]
+  01510  gosub_table stor[18], @0x14f8
+  0151c  return 
+L01520:
+  01520  .word 0x00002ee0
+L01540:
+  01540  rand 4, stor[23]
+  0154c  mul 2, stor[23]
+  01558  mov @0x1520[stor[23]], stor[10]
+  01564  incr stor[23]
+  0156c  mov @0x1520[stor[23]], stor[11]
+  01578  shl 8, stor[10]
+  01584  shl 8, stor[11]
+  01590  call 34 scriptCameraSetRefpoint 0, stor[10], -972800, stor[11], 0
+  015b0  call 33 scriptCameraSetViewpoint 0, 0, -204800, 0, 0
+  015d4  mov 12, stor[21]
+  015e0  rand 1, stor[23]
+  015ec  jmp_cmp0 != stor[23], @0x1600
+  015f8  neg stor[21]
+L01600:
+  01600  mov 30, stor[24]
+  0160c  incr var[89]
+  01614  return 
+L01618:
+  01618  mov var[58], stor[23]
+  01624  and 1, stor[23]
+  01634  jmp_cmp0 != stor[23], @0x1644
+  01640  return 
+L01644:
+  01644  incr var[89]
+  0164c  return 
+L01650:
+  01650  call 42 scriptCalculateCameraValue 1, 1, 0, var[59], stor[10]
+  01668  call 42 scriptCalculateCameraValue 1, 1, 1, var[59], stor[11]
+  01680  call 42 scriptCalculateCameraValue 1, 1, 2, var[59], stor[12]
+  01698  add stor[21], stor[10]
+  016a4  shl 8, stor[10]
+  016b0  shl 8, stor[11]
+  016bc  shl 8, stor[12]
+  016c8  call 34 scriptCameraSetRefpoint 1, stor[10], stor[11], stor[12], 0
+  016e0  mov var[58], stor[23]
+  016ec  and 4, stor[23]
+  016fc  jmp_cmp0 != stor[23], @0x170c
+  01708  return 
+L0170c:
+  0170c  mov 0, var[89]
+  0171c  incr var[88]
+  01724  return 
+L01728:
+  01728  call 42 scriptCalculateCameraValue 1, 1, 0, var[59], stor[10]
+  01740  call 42 scriptCalculateCameraValue 1, 1, 1, var[59], stor[11]
+  01758  call 42 scriptCalculateCameraValue 1, 1, 2, var[59], stor[12]
+  01770  add stor[21], stor[10]
+  0177c  shl 8, stor[10]
+  01788  shl 8, stor[11]
+  01794  shl 8, stor[12]
+  017a0  call 34 scriptCameraSetRefpoint 1, stor[10], stor[11], stor[12], 0
+  017b8  mov var[58], stor[23]
+  017c4  and 8, stor[23]
+  017d4  jmp_cmp0 != stor[23], @0x17e4
+  017e0  return 
+L017e4:
+  017e4  mov 0, var[89]
+  017f4  incr var[88]
+  017fc  return 
+L01800:
+  01800  entry 0 -> L01850
+  01804  entry 1 -> L018a4
+  01808  entry 2 -> L01914
+L0180c:
+  0180c  mov var[89], stor[18]
+  01818  gosub_table stor[18], @0x1800
+  01824  return 
+L01828:
+  01828  entry 0 -> L01850
+  0182c  entry 1 -> L018a4
+  01830  entry 2 -> L0195c
+L01834:
+  01834  mov var[89], stor[18]
+  01840  gosub_table stor[18], @0x1828
+  0184c  return 
+L01850:
+  01850  call 33 scriptCameraSetViewpoint 0, -1612800, 256000, 4515840, 0
+  01870  call 34 scriptCameraSetRefpoint 0, 0, -512000, 0, 0
+  0188c  mov 30, stor[24]
+  01898  incr var[89]
+  018a0  return 
+L018a4:
+  018a4  mov var[58], stor[23]
+  018b0  and 1, stor[23]
+  018c0  jmp_cmp0 != stor[23], @0x18d0
+  018cc  return 
+L018d0:
+  018d0  call 35 scriptCameraMoveViewpoint 1, 500736, 88576, 4515840, 0, 120, 6, 0
+  01908  incr var[89]
+  01910  return 
+L01914:
+  01914  mov var[58], stor[23]
+  01920  and 4, stor[23]
+  01930  jmp_cmp0 != stor[23], @0x1940
+  0193c  return 
+L01940:
+  01940  mov 0, var[89]
+  01950  incr var[88]
+  01958  return 
+L0195c:
+  0195c  mov var[58], stor[23]
+  01968  and 8, stor[23]
+  01978  jmp_cmp0 != stor[23], @0x1988
+  01984  return 
+L01988:
+  01988  mov 0, var[89]
+  01998  incr var[88]
+  019a0  return 
+L019a4:
+  019a4  entry 0 -> L019cc
+  019a8  entry 1 -> L01a1c
+  019ac  entry 2 -> L01ad4
+L019b0:
+  019b0  mov var[89], stor[18]
+  019bc  gosub_table stor[18], @0x19a4
+  019c8  return 
+L019cc:
+  019cc  call 33 scriptCameraSetViewpoint 0, 6656000, 2304000, -5888000, 0
+  019f0  call 34 scriptCameraSetRefpoint 0, 1280000, -1024000, 0, 0
+  01a10  incr var[89]
+  01a18  return 
+L01a1c:
+  01a1c  mov var[58], stor[23]
+  01a28  and 1, stor[23]
+  01a38  jmp_cmp0 != stor[23], @0x1a48
+  01a44  return 
+L01a48:
+  01a48  call 35 scriptCameraMoveViewpoint 0, 3328000, -768000, -2304000, 0, 101, 0, 0
+  01a80  call 36 scriptCameraMoveRefpoint 0, 512000, -512000, 0, 0, 101, 0, 0
+  01ab4  mov 100, stor[28]
+  01ac0  wait stor[28]
+  01ac8  incr var[89]
+  01ad0  return 
+L01ad4:
+  01ad4  mov var[58], stor[23]
+  01ae0  and 8, stor[23]
+  01af0  jmp_cmp0 != stor[23], @0x1b00
+  01afc  return 
+L01b00:
+  01b00  mov 0, var[89]
+  01b10  incr var[88]
+  01b18  return 
+L01b1c:
+  01b1c  entry 0 -> L01b44
+  01b20  entry 1 -> L01b8c
+  01b24  entry 2 -> L01c44
+L01b28:
+  01b28  mov var[89], stor[18]
+  01b34  gosub_table stor[18], @0x1b1c
+  01b40  return 
+L01b44:
+  01b44  call 33 scriptCameraSetViewpoint 0, 6656000, 1920000, 0, 0
+  01b64  call 34 scriptCameraSetRefpoint 0, -256000, 0, 0, 0
+  01b80  incr var[89]
+  01b88  return 
+L01b8c:
+  01b8c  mov var[58], stor[23]
+  01b98  and 1, stor[23]
+  01ba8  jmp_cmp0 != stor[23], @0x1bb8
+  01bb4  return 
+L01bb8:
+  01bb8  call 35 scriptCameraMoveViewpoint 0, 4096000, -2560000, 0, 0, 101, 0, 0
+  01bf0  call 36 scriptCameraMoveRefpoint 0, -256000, -2048000, 0, 0, 101, 0, 0
+  01c24  mov 100, stor[28]
+  01c30  wait stor[28]
+  01c38  incr var[89]
+  01c40  return 
+L01c44:
+  01c44  mov var[58], stor[23]
+  01c50  and 8, stor[23]
+  01c60  jmp_cmp0 != stor[23], @0x1c70
+  01c6c  return 
+L01c70:
+  01c70  mov 0, var[89]
+  01c80  incr var[88]
+  01c88  return 
+L01c8c:
+  01c8c  entry 0 -> L01cb4
+  01c90  entry 1 -> L01d0c
+  01c94  entry 2 -> L01dc0
+L01c98:
+  01c98  mov var[89], stor[18]
+  01ca4  gosub_table stor[18], @0x1c8c
+  01cb0  return 
+L01cb4:
+  01cb4  call 33 scriptCameraSetViewpoint 0, 7168000, 1024000, 4608000, 0
+  01cdc  call 34 scriptCameraSetRefpoint 0, 3072000, -1024000, 0, 0
+  01d00  incr var[89]
+  01d08  return 
+L01d0c:
+  01d0c  mov var[58], stor[23]
+  01d18  and 1, stor[23]
+  01d28  jmp_cmp0 != stor[23], @0x1d38
+  01d34  return 
+L01d38:
+  01d38  call 35 scriptCameraMoveViewpoint 0, 1792000, -2560000, -6656000, 0, 81, 0, 0
+  01d70  call 36 scriptCameraMoveRefpoint 0, -1024000, 0, 0, 0, 81, 0, 0
+  01da0  mov 80, stor[28]
+  01dac  wait stor[28]
+  01db4  incr var[89]
+  01dbc  return 
+L01dc0:
+  01dc0  mov var[58], stor[23]
+  01dcc  and 4, stor[23]
+  01ddc  jmp_cmp0 != stor[23], @0x1dec
+  01de8  return 
+L01dec:
+  01dec  mov 0, var[89]
+  01dfc  incr var[88]
+  01e04  return 
+L01e08:
+  01e08  entry 0 -> L01e30
+  01e0c  entry 1 -> L01e90
+  01e10  entry 2 -> L01ec8
+L01e14:
+  01e14  mov var[89], stor[18]
+  01e20  gosub_table stor[18], @0x1e08
+  01e2c  return 
+L01e30:
+  01e30  call 33 scriptCameraSetViewpoint 0, 0, -1075200, -6656000, 0
+  01e54  call 34 scriptCameraSetRefpoint 0, 0, -153600, 0, 0
+  01e74  mov 18, stor[21]
+  01e84  incr var[89]
+  01e8c  return 
+L01e90:
+  01e90  mov var[58], stor[23]
+  01e9c  and 1, stor[23]
+  01eac  jmp_cmp0 != stor[23], @0x1ebc
+  01eb8  return 
+L01ebc:
+  01ebc  incr var[89]
+  01ec4  return 
+L01ec8:
+  01ec8  call 42 scriptCalculateCameraValue 0, 1, 0, var[59], stor[10]
+  01ee0  call 42 scriptCalculateCameraValue 0, 1, 1, var[59], stor[11]
+  01ef8  call 42 scriptCalculateCameraValue 0, 1, 2, var[59], stor[12]
+  01f10  add stor[21], stor[10]
+  01f1c  shl 8, stor[10]
+  01f28  shl 8, stor[11]
+  01f34  shl 8, stor[12]
+  01f40  call 33 scriptCameraSetViewpoint 1, stor[10], stor[11], stor[12], 0
+  01f58  mov var[58], stor[23]
+  01f64  and 8, stor[23]
+  01f74  jmp_cmp0 != stor[23], @0x1f84
+  01f80  return 
+L01f84:
+  01f84  mov 0, var[89]
+  01f94  incr var[88]
+  01f9c  return 
+L01fa0:
+  01fa0  entry 0 -> L01fc8
+  01fa4  entry 1 -> L020c8
+  01fa8  entry 2 -> L02174
+L01fac:
+  01fac  mov var[89], stor[18]
+  01fb8  gosub_table stor[18], @0x1fa0
+  01fc4  return 
+L01fc8:
+  01fc8  or 256, var[58]
+  01fd4  or 512, var[58]
+  01fe0  call 33 scriptCameraSetViewpoint 0, 1152000, -75520, 1280000, 0
+  0200c  call 34 scriptCameraSetRefpoint 0, -849920, -691200, 563200, 0
+  02038  call 35 scriptCameraMoveViewpoint 0, 1152000, -75520, -1331200, 0, 62, 0, 0
+  02070  call 36 scriptCameraMoveRefpoint 0, -849920, -691200, 0, 0, 62, 0, 0
+  020a8  mov 60, stor[28]
+  020b4  wait stor[28]
+  020bc  incr var[89]
+  020c4  return 
+L020c8:
+  020c8  mov var[90], stor[28]
+  020d4  mov @0x9754[stor[28]], stor[28]
+  020e0  mov var[46][stor[28]], stor[28]
+  020ec  mul 3, stor[28]
+  020fc  mov @0x3cd4[stor[28]], stor[10]
+  02108  mov @0x4184[stor[28]], stor[13]
+  02114  incr stor[28]
+  0211c  mov @0x3cd4[stor[28]], stor[11]
+  02128  mov @0x4184[stor[28]], stor[14]
+  02134  incr stor[28]
+  0213c  mov @0x3cd4[stor[28]], stor[12]
+  02148  mov @0x4184[stor[28]], stor[15]
+  02154  mov 20, stor[16]
+  02160  gosub @0x4e40
+  02168  incr var[89]
+  02170  return 
+L02174:
+  02174  mov 0, var[89]
+  02184  incr var[88]
+  0218c  return 
+L02190:
+  02190  entry 0 -> L021b4
+  02194  entry 1 -> L022a0
+L02198:
+  02198  mov var[89], stor[18]
+  021a4  gosub_table stor[18], @0x2190
+  021b0  return 
+L021b4:
+  021b4  or 256, var[58]
+  021c0  or 512, var[58]
+  021cc  call 33 scriptCameraSetViewpoint 0, 207360, -176640, 563200, 0
+  021f0  call 34 scriptCameraSetRefpoint 0, -1024000, -384000, 1075200, 0
+  02214  call 35 scriptCameraMoveViewpoint 0, 207360, -176640, -1075200, 0, 51, 0, 0
+  02248  call 36 scriptCameraMoveRefpoint 0, -1024000, -384000, -563200, 0, 51, 0, 0
+  02280  mov 50, stor[28]
+  0228c  wait stor[28]
+  02294  incr var[89]
+  0229c  return 
+L022a0:
+  022a0  call 34 scriptCameraSetRefpoint 0, 0, -747520, 1638400, 0
+  022c8  call 33 scriptCameraSetViewpoint 0, 419840, -729600, 834560, 0
+  022f4  mov var[90], stor[28]
+  02300  mov @0x9754[stor[28]], stor[28]
+  0230c  mov var[46][stor[28]], stor[28]
+  02318  mul 3, stor[28]
+  02328  mov @0x3cd4[stor[28]], stor[10]
+  02334  mov @0x4184[stor[28]], stor[13]
+  02340  incr stor[28]
+  02348  mov @0x3cd4[stor[28]], stor[11]
+  02354  mov @0x4184[stor[28]], stor[14]
+  02360  incr stor[28]
+  02368  mov @0x3cd4[stor[28]], stor[12]
+  02374  mov @0x4184[stor[28]], stor[15]
+  02380  mov 30, stor[16]
+  0238c  gosub @0x4e40
+  02394  mov 0, var[89]
+  023a4  incr var[88]
+  023ac  return 
+L023b0:
+  023b0  entry 0 -> L023d4
+  023b4  entry 1 -> L024c0
+L023b8:
+  023b8  mov var[89], stor[18]
+  023c4  gosub_table stor[18], @0x23b0
+  023d0  return 
+L023d4:
+  023d4  or 256, var[58]
+  023e0  or 512, var[58]
+  023ec  call 34 scriptCameraSetRefpoint 0, -1484800, -896000, 0, 0
+  02414  call 33 scriptCameraSetViewpoint 0, -563200, -839680, 0, 0
+  0243c  call 40 scriptCameraAccelerateRefpoint 0, -1484800, -281600, 0, 25, 1, 0, 0, 0
+  02470  call 35 scriptCameraMoveViewpoint 4, 2560000, -136704, 0, 0, 51, 0, 0
+  024a0  mov 50, stor[28]
+  024ac  wait stor[28]
+  024b4  incr var[89]
+  024bc  return 
+L024c0:
+  024c0  call 34 scriptCameraSetRefpoint 0, 0, -1024000, 640000, 0
+  024e0  call 33 scriptCameraSetViewpoint 0, 0, -256000, 0, 0
+  02500  mov var[90], stor[28]
+  0250c  mov @0x9754[stor[28]], stor[28]
+  02518  mov var[46][stor[28]], stor[28]
+  02524  mul 3, stor[28]
+  02534  mov @0x3cd4[stor[28]], stor[10]
+  02540  mov @0x4184[stor[28]], stor[13]
+  0254c  incr stor[28]
+  02554  mov @0x3cd4[stor[28]], stor[11]
+  02560  mov @0x4184[stor[28]], stor[14]
+  0256c  incr stor[28]
+  02574  mov @0x3cd4[stor[28]], stor[12]
+  02580  mov @0x4184[stor[28]], stor[15]
+  0258c  mov 30, stor[16]
+  02598  gosub @0x4e40
+  025a0  mov 0, var[89]
+  025b0  incr var[88]
+  025b8  return 
+L025bc:
+  025bc  entry 0 -> L025e4
+  025c0  entry 1 -> L026c4
+  025c4  entry 2 -> L02708
+L025c8:
+  025c8  mov var[89], stor[18]
+  025d4  gosub_table stor[18], @0x25bc
+  025e0  return 
+L025e4:
+  025e4  or 256, var[58]
+  025f0  call 34 scriptCameraSetRefpoint 0, -844800, 0, 0, 0
+  02610  call 33 scriptCameraSetViewpoint 0, -107520, -1717760, 0, 0
+  02634  call 35 scriptCameraMoveViewpoint 0, 563200, -460800, -1740800, 0, 51, 0, 0
+  0266c  call 36 scriptCameraMoveRefpoint 0, -1111040, -409600, 266240, 0, 51, 0, 0
+  026a4  mov 50, stor[28]
+  026b0  wait stor[28]
+  026b8  incr var[89]
+  026c0  return 
+L026c4:
+  026c4  mov var[58], stor[23]
+  026d0  and 8, stor[23]
+  026e0  jmp_cmp0 != stor[23], @0x26f0
+  026ec  return 
+L026f0:
+  026f0  or 512, var[58]
+  026fc  incr var[89]
+  02704  return 
+L02708:
+  02708  call 34 scriptCameraSetRefpoint 0, 0, 0, 2048000, 0
+  02724  call 33 scriptCameraSetViewpoint 0, 0, -768000, 1280000, 0
+  02744  mov var[90], stor[28]
+  02750  mov @0x9754[stor[28]], stor[28]
+  0275c  mov var[46][stor[28]], stor[28]
+  02768  mul 3, stor[28]
+  02778  mov @0x3cd4[stor[28]], stor[10]
+  02784  mov @0x4184[stor[28]], stor[13]
+  02790  incr stor[28]
+  02798  mov @0x3cd4[stor[28]], stor[11]
+  027a4  mov @0x4184[stor[28]], stor[14]
+  027b0  incr stor[28]
+  027b8  mov @0x3cd4[stor[28]], stor[12]
+  027c4  mov @0x4184[stor[28]], stor[15]
+  027d0  mov 30, stor[16]
+  027dc  gosub @0x4e40
+  027e4  mov 0, var[89]
+  027f4  incr var[88]
+  027fc  return 
+L02800:
+  02800  entry 0 -> L02828
+  02804  entry 1 -> L028e4
+  02808  entry 2 -> L02928
+L0280c:
+  0280c  mov var[89], stor[18]
+  02818  gosub_table stor[18], @0x2800
+  02824  return 
+L02828:
+  02828  or 256, var[58]
+  02834  call 33 scriptCameraSetViewpoint 0, 742400, -1792000, 1597440, 0
+  02860  call 34 scriptCameraSetRefpoint 0, -896000, -245760, 0, 0
+  0288c  call 35 scriptCameraMoveViewpoint 5, 368640, 27136, 1925120, 0, 51, 10, 0
+  028c4  mov 40, stor[28]
+  028d0  wait stor[28]
+  028d8  incr var[89]
+  028e0  return 
+L028e4:
+  028e4  mov var[58], stor[23]
+  028f0  and 8, stor[23]
+  02900  jmp_cmp0 != stor[23], @0x2910
+  0290c  return 
+L02910:
+  02910  or 512, var[58]
+  0291c  incr var[89]
+  02924  return 
+L02928:
+  02928  call 33 scriptCameraSetViewpoint 0, -501760, -1530880, 1146880, 0
+  02954  call 34 scriptCameraSetRefpoint 0, 512000, -245760, 0, 0
+  02980  call 35 scriptCameraMoveViewpoint 5, 195328, 47360, 1367040, 0, 31, 9, 0
+  029b8  mov 20, stor[28]
+  029c4  wait stor[28]
+  029cc  mov var[90], stor[28]
+  029d8  mov @0x9754[stor[28]], stor[28]
+  029e4  mov var[46][stor[28]], stor[28]
+  029f0  mul 3, stor[28]
+  02a00  mov @0x3cd4[stor[28]], stor[10]
+  02a0c  mov @0x4184[stor[28]], stor[13]
+  02a18  incr stor[28]
+  02a20  mov @0x3cd4[stor[28]], stor[11]
+  02a2c  mov @0x4184[stor[28]], stor[14]
+  02a38  incr stor[28]
+  02a40  mov @0x3cd4[stor[28]], stor[12]
+  02a4c  mov @0x4184[stor[28]], stor[15]
+  02a58  mov 20, stor[16]
+  02a64  gosub @0x4e40
+  02a6c  mov 0, var[89]
+  02a7c  incr var[88]
+  02a84  return 
+L02a88:
+  02a88  entry 0 -> L02ab8
+  02a8c  entry 1 -> L02dc0
+L02a90:
+  02a90  mov var[89], stor[18]
+  02a9c  gosub_table stor[18], @0x2a88
+  02aa8  return 
+L02aac:
+  02aac  .word 0x00000f48
+L02ab8:
+  02ab8  call 6 scriptStartFadeEffect 3, 0
+  02ac4  or 256, var[58]
+  02ad0  or 512, var[58]
+  02adc  yield 
+  02ae0  mov var[51], stor[22]
+  02aec  mov 0, stor[23]
+  02afc  mov 0, stor[16]
+L02b0c:
+  02b0c  mov var[50][stor[23]], stor[24]
+  02b18  call 482 scriptGetBentPos2 stor[24], stor[13], stor[14], stor[15]
+  02b2c  call 835 scriptGetBentDimension stor[24], 1, stor[14]
+  02b3c  neg stor[14]
+  02b44  shl 8, stor[13]
+  02b54  shl 8, stor[14]
+  02b64  shl 8, stor[15]
+  02b74  call 34 scriptCameraSetRefpoint 0, stor[13], stor[14], stor[15], 0
+  02b94  mov @0x2aac[stor[23]], stor[10]
+  02ba0  mov 3880, stor[11]
+  02bb0  mov 1602, stor[12]
+  02bc0  shl 8, stor[10]
+  02bd0  shl 8, stor[11]
+  02be0  shl 8, stor[12]
+  02bf0  call 33 scriptCameraSetViewpoint 5, stor[10], stor[11], stor[12], 0
+  02c10  mov 2048, stor[10]
+  02c20  mov 3880, stor[11]
+  02c30  mov 1606, stor[12]
+  02c40  shl 8, stor[10]
+  02c50  shl 8, stor[11]
+  02c60  shl 8, stor[12]
+  02c70  mov stor[16], stor[17]
+  02c7c  incr stor[17]
+  02c84  call 35 scriptCameraMoveViewpoint 5, stor[10], stor[11], stor[12], 0, 240, stor[17], 0
+  02cb0  yield 
+  02cb4  call 6 scriptStartFadeEffect 4, 5
+  02cc0  mov 10, stor[24]
+  02cd0  wait stor[24]
+  02cd8  incr stor[16]
+  02ce0  and 1, stor[16]
+  02cf0  incr stor[23]
+  02cf8  decr stor[22]
+  02d00  jmp_cmp0 < stor[22], @0x2b0c
+  02d0c  call 6 scriptStartFadeEffect 4, 8
+  02d18  incr var[89]
+  02d20  call 33 scriptCameraSetViewpoint 0, -143360, -256000, 0, 0
+  02d40  call 34 scriptCameraSetRefpoint 0, -983040, -307200, 0, 0
+  02d60  call 40 scriptCameraAccelerateRefpoint 0, -983040, -522240, 0, 31, 1, 0, 0, 0
+  02d90  call 35 scriptCameraMoveViewpoint 0, 1431040, -611840, 0, 0, 31, 10, 0
+  02dbc  return 
+L02dc0:
+  02dc0  mov 30, stor[28]
+  02dcc  wait stor[28]
+  02dd4  mov var[90], stor[28]
+  02de0  mov @0x9754[stor[28]], stor[28]
+  02dec  mov var[46][stor[28]], stor[28]
+  02df8  mul 3, stor[28]
+  02e08  mov @0x3cd4[stor[28]], stor[10]
+  02e14  mov @0x4184[stor[28]], stor[13]
+  02e20  incr stor[28]
+  02e28  mov @0x3cd4[stor[28]], stor[11]
+  02e34  mov @0x4184[stor[28]], stor[14]
+  02e40  incr stor[28]
+  02e48  mov @0x3cd4[stor[28]], stor[12]
+  02e54  mov @0x4184[stor[28]], stor[15]
+  02e60  mov 0, stor[16]
+  02e6c  gosub @0x4e40
+  02e74  yield 
+  02e78  call 6 scriptStartFadeEffect 2, 5
+  02e84  mov 0, var[89]
+  02e94  incr var[88]
+  02e9c  return 
+L02ea0:
+  02ea0  entry 0 -> L02ec4
+  02ea4  entry 1 -> L02fc4
+L02ea8:
+  02ea8  mov var[89], stor[18]
+  02eb4  gosub_table stor[18], @0x2ea0
+  02ec0  return 
+L02ec4:
+  02ec4  or 256, var[58]
+  02ed0  or 512, var[58]
+  02edc  call 33 scriptCameraSetViewpoint 0, 3072000, -512000, 1536000, 0
+  02f04  call 34 scriptCameraSetRefpoint 0, -768000, -768000, 0, 0
+  02f28  call 6 scriptStartFadeEffect 2, 0
+  02f34  call 39 scriptCameraAccelerateViewpoint 0, 1792000, -1792000, 1792000, 61, 0, 0, 0, 0
+  02f6c  call 40 scriptCameraAccelerateRefpoint 0, -1792000, -1152000, 0, 61, 0, 0, 0, 0
+  02fa4  mov 60, stor[28]
+  02fb0  wait stor[28]
+  02fb8  incr var[89]
+  02fc0  return 
+L02fc4:
+  02fc4  call 33 scriptCameraSetViewpoint 0, -11008000, 512000, 0, 0
+  02fe8  call 34 scriptCameraSetRefpoint 0, 0, 768000, 1280000, 0
+  0300c  call 35 scriptCameraMoveViewpoint 0, -4608000, -4736000, 2406400, 0, 61, 0, 0
+  0303c  call 36 scriptCameraMoveRefpoint 0, 0, 0, 0, 0, 61, 0, 0
+  0306c  mov 60, stor[28]
+  03078  wait stor[28]
+  03080  call 39 scriptCameraAccelerateViewpoint 0, 960000, 128000, -156160, 59, 0, 51200, 0, 0
+  030b8  call 40 scriptCameraAccelerateRefpoint 0, 1379840, 102400, -343040, 59, 1, 0, 0, 0
+  030f0  mov 50, stor[28]
+  030fc  wait stor[28]
+  03104  call 6 scriptStartFadeEffect 1, 10
+  03110  mov 10, stor[28]
+  0311c  wait stor[28]
+  03124  mov var[90], stor[28]
+  03130  mov @0x9754[stor[28]], stor[28]
+  0313c  mov var[46][stor[28]], stor[28]
+  03148  mul 3, stor[28]
+  03158  mov @0x3cd4[stor[28]], stor[10]
+  03164  mov @0x4184[stor[28]], stor[13]
+  03170  incr stor[28]
+  03178  mov @0x3cd4[stor[28]], stor[11]
+  03184  mov @0x4184[stor[28]], stor[14]
+  03190  incr stor[28]
+  03198  mov @0x3cd4[stor[28]], stor[12]
+  031a4  mov @0x4184[stor[28]], stor[15]
+  031b0  mov 0, stor[16]
+  031bc  gosub @0x4e40
+  031c4  yield 
+  031c8  yield 
+  031cc  call 6 scriptStartFadeEffect 2, 0
+  031d8  mov 0, var[89]
+  031e8  incr var[88]
+  031f0  return 
+L031f4:
+  031f4  entry 0 -> L03218
+  031f8  entry 1 -> L03310
+L031fc:
+  031fc  mov var[89], stor[18]
+  03208  gosub_table stor[18], @0x31f4
+  03214  return 
+L03218:
+  03218  or 256, var[58]
+  03224  or 512, var[58]
+  03230  call 33 scriptCameraSetViewpoint 0, -6144000, -1536000, 2048000, 0
+  03258  call 34 scriptCameraSetRefpoint 0, -2560000, -1280000, 102400, 0
+  03280  call 39 scriptCameraAccelerateViewpoint 0, -2048000, -204800, -256000, 60, 1, 0, 0, 0
+  032b8  call 40 scriptCameraAccelerateRefpoint 0, -1024000, -256000, 0, 60, 1, 0, 0, 0
+  032f0  mov 60, stor[28]
+  032fc  wait stor[28]
+  03304  incr var[89]
+  0330c  return 
+L03310:
+  03310  call 33 scriptCameraSetViewpoint 0, -512000, -76800, 128000, 0
+  03338  call 34 scriptCameraSetRefpoint 0, -2350080, -576000, 0, 0
+  03360  call 35 scriptCameraMoveViewpoint 0, 1779200, -2321920, -1587200, 0, 51, 0, 0
+  03390  mov 45, stor[28]
+  0339c  wait stor[28]
+  033a4  call 6 scriptStartFadeEffect 1, 5
+  033b0  mov 5, stor[28]
+  033bc  wait stor[28]
+  033c4  mov var[90], stor[28]
+  033d0  mov @0x9754[stor[28]], stor[28]
+  033dc  mov var[46][stor[28]], stor[28]
+  033e8  mul 3, stor[28]
+  033f8  mov @0x3cd4[stor[28]], stor[10]
+  03404  mov @0x4184[stor[28]], stor[13]
+  03410  incr stor[28]
+  03418  mov @0x3cd4[stor[28]], stor[11]
+  03424  mov @0x4184[stor[28]], stor[14]
+  03430  incr stor[28]
+  03438  mov @0x3cd4[stor[28]], stor[12]
+  03444  mov @0x4184[stor[28]], stor[15]
+  03450  mov 0, stor[16]
+  0345c  gosub @0x4e40
+  03464  yield 
+  03468  yield 
+  0346c  call 6 scriptStartFadeEffect 2, 0
+  03478  mov 0, var[89]
+  03488  incr var[88]
+  03490  return 
+L03494:
+  03494  entry 0 -> L034b4
+L03498:
+  03498  mov var[89], stor[18]
+  034a4  gosub_table stor[18], @0x3494
+  034b0  return 
+L034b4:
+  034b4  or 256, var[58]
+  034c0  or 512, var[58]
+  034cc  call 33 scriptCameraSetViewpoint 0, 179200, -512000, 0, 0
+  034f0  call 34 scriptCameraSetRefpoint 0, -512000, -1024000, 0, 0
+  03514  mov var[90], stor[28]
+  03520  mov @0x9754[stor[28]], stor[28]
+  0352c  mov var[46][stor[28]], stor[28]
+  03538  mul 3, stor[28]
+  03548  mov @0x3cd4[stor[28]], stor[10]
+  03554  mov @0x4184[stor[28]], stor[13]
+  03560  incr stor[28]
+  03568  mov @0x3cd4[stor[28]], stor[11]
+  03574  mov @0x4184[stor[28]], stor[14]
+  03580  incr stor[28]
+  03588  mov @0x3cd4[stor[28]], stor[12]
+  03594  mov @0x4184[stor[28]], stor[15]
+  035a0  mov 60, stor[16]
+  035ac  gosub @0x4e40
+  035b4  mov 60, stor[28]
+  035c0  wait stor[28]
+  035c8  mov 0, var[89]
+  035d8  incr var[88]
+  035e0  return 
+L035e4:
+  035e4  entry 0 -> L03608
+  035e8  entry 1 -> L036bc
+L035ec:
+  035ec  mov var[89], stor[18]
+  035f8  gosub_table stor[18], @0x35e4
+  03604  return 
+L03608:
+  03608  or 256, var[58]
+  03614  or 512, var[58]
+  03620  yield 
+  03624  call 33 scriptCameraSetViewpoint 0, 1689600, -128000, 768000, 0
+  03648  call 34 scriptCameraSetRefpoint 0, -307200, -716800, 0, 0
+  03668  call 35 scriptCameraMoveViewpoint 0, 1689600, -128000, -768000, 0, 62, 0, 0
+  0369c  mov 60, stor[28]
+  036a8  wait stor[28]
+  036b0  incr var[89]
+  036b8  return 
+L036bc:
+  036bc  mov var[90], stor[28]
+  036c8  mov @0x9754[stor[28]], stor[28]
+  036d4  mov var[46][stor[28]], stor[28]
+  036e0  mul 3, stor[28]
+  036f0  mov @0x3cd4[stor[28]], stor[10]
+  036fc  mov @0x4184[stor[28]], stor[13]
+  03708  incr stor[28]
+  03710  mov @0x3cd4[stor[28]], stor[11]
+  0371c  mov @0x4184[stor[28]], stor[14]
+  03728  incr stor[28]
+  03730  mov @0x3cd4[stor[28]], stor[12]
+  0373c  mov @0x4184[stor[28]], stor[15]
+  03748  mov 20, stor[16]
+  03754  gosub @0x4e40
+  0375c  mov 20, stor[28]
+  03768  wait stor[28]
+  03770  mov 0, var[89]
+  03780  incr var[88]
+  03788  return 
+L0378c:
+  0378c  entry 0 -> L037b4
+  03790  entry 1 -> L03868
+  03794  entry 2 -> L03924
+L03798:
+  03798  mov var[89], stor[18]
+  037a4  gosub_table stor[18], @0x378c
+  037b0  return 
+L037b4:
+  037b4  or 256, var[58]
+  037c0  or 512, var[58]
+  037cc  yield 
+  037d0  call 33 scriptCameraSetViewpoint 0, -2186240, -460800, 768000, 0
+  037f4  call 34 scriptCameraSetRefpoint 0, -588800, -384000, 0, 0
+  03814  call 35 scriptCameraMoveViewpoint 0, -2186240, -460800, -512000, 0, 81, 0, 0
+  03848  mov 80, stor[28]
+  03854  wait stor[28]
+  0385c  incr var[89]
+  03864  return 
+L03868:
+  03868  call 33 scriptCameraSetViewpoint 0, -3328000, -716800, 1024000, 0
+  0388c  call 34 scriptCameraSetRefpoint 0, -5120000, -204800, -256000, 0
+  038b0  call 35 scriptCameraMoveViewpoint 0, 2048000, -563200, 1024000, 0, 61, 0, 0
+  038e4  call 36 scriptCameraMoveRefpoint 0, -1280000, -204800, -768000, 0, 61, 0, 0
+  03918  incr var[89]
+  03920  return 
+L03924:
+  03924  call 42 scriptCalculateCameraValue 0, 0, 0, 0, stor[28]
+  0393c  jmp_cmp <= 0, stor[28], @0x3950
+  0394c  return 
+L03950:
+  03950  mov var[90], stor[28]
+  0395c  mov @0x9754[stor[28]], stor[28]
+  03968  mov var[46][stor[28]], stor[28]
+  03974  mul 3, stor[28]
+  03984  mov @0x3cd4[stor[28]], stor[10]
+  03990  mov @0x4184[stor[28]], stor[13]
+  0399c  incr stor[28]
+  039a4  mov @0x3cd4[stor[28]], stor[11]
+  039b0  mov @0x4184[stor[28]], stor[14]
+  039bc  incr stor[28]
+  039c4  mov @0x3cd4[stor[28]], stor[12]
+  039d0  mov @0x4184[stor[28]], stor[15]
+  039dc  mov 20, stor[16]
+  039e8  gosub @0x4e40
+  039f0  mov 20, stor[28]
+  039fc  wait stor[28]
+  03a04  mov 0, var[89]
+  03a14  incr var[88]
+  03a1c  return 
+L03a20:
+  03a20  entry 0 -> L03a44
+  03a24  entry 1 -> L03b18
+L03a28:
+  03a28  mov var[89], stor[18]
+  03a34  gosub_table stor[18], @0x3a20
+  03a40  return 
+L03a44:
+  03a44  or 256, var[58]
+  03a50  or 512, var[58]
+  03a5c  yield 
+  03a60  call 33 scriptCameraSetViewpoint 0, 512000, -896000, 1536000, 0
+  03a84  call 34 scriptCameraSetRefpoint 0, -1024000, -256000, 0, 0
+  03aa4  call 35 scriptCameraMoveViewpoint 5, 423680, 9216, 2264064, 0, 81, 10, 0
+  03ad8  mov 75, stor[28]
+  03ae4  wait stor[28]
+  03aec  call 6 scriptStartFadeEffect 1, 5
+  03af8  mov 5, stor[28]
+  03b04  wait stor[28]
+  03b0c  incr var[89]
+  03b14  return 
+L03b18:
+  03b18  mov var[90], stor[28]
+  03b24  mov @0x9754[stor[28]], stor[28]
+  03b30  mov var[46][stor[28]], stor[28]
+  03b3c  mul 3, stor[28]
+  03b4c  mov @0x3cd4[stor[28]], stor[10]
+  03b58  mov @0x4184[stor[28]], stor[13]
+  03b64  incr stor[28]
+  03b6c  mov @0x3cd4[stor[28]], stor[11]
+  03b78  mov @0x4184[stor[28]], stor[14]
+  03b84  incr stor[28]
+  03b8c  mov @0x3cd4[stor[28]], stor[12]
+  03b98  mov @0x4184[stor[28]], stor[15]
+  03ba4  mov 0, stor[16]
+  03bb0  gosub @0x4e40
+  03bb8  yield 
+  03bbc  yield 
+  03bc0  call 6 scriptStartFadeEffect 2, 5
+  03bcc  mov 5, stor[28]
+  03bd8  wait stor[28]
+  03be0  mov 0, var[89]
+  03bf0  incr var[88]
+  03bf8  return 
+L03bfc:
+  03bfc  entry 0 -> L03c54
+  03c00  entry 1 -> L03c70
+L03c04:
+  03c04  mov 40, stor[30]
+  03c10  mov var[89], stor[18]
+  03c1c  gosub_table stor[18], @0x3bfc
+  03c28  return 
+L03c54:
+  03c54  gosub @0x935c
+  03c5c  add 1, var[89]
+  03c6c  return 
+L03c70:
+  03c70  call 41 scriptIsCameraMoving 0, stor[28]
+  03c80  jmp_cmp0 == stor[28], @0x3c90
+  03c8c  return 
+L03c90:
+  03c90  call 41 scriptIsCameraMoving 1, stor[28]
+  03ca0  jmp_cmp0 == stor[28], @0x3cb0
+  03cac  return 
+L03cb0:
+  03cb0  mov 511, var[87]
+  03cc0  mov 0, var[44]
+  03cd0  return 
+L03cd4:
+  03cd4  .word 0x0000206c
+L04184:
+  04184  yield 
+  04188  yield 
+  0418c  yield 
+  04190  yield 
+  04194  .word 0xfffffd44
+L04634:  ; camera 33
+  04634  mov var[90], stor[28]
+  04640  mov @0x9754[stor[28]], stor[28]
+  0464c  mov var[46][stor[28]], stor[28]
+  04658  mul 3, stor[28]
+  04668  mov @0x3cd4[stor[28]], stor[10]
+  04674  mov @0x4184[stor[28]], stor[13]
+  04680  incr stor[28]
+  04688  mov @0x3cd4[stor[28]], stor[11]
+  04694  mov @0x4184[stor[28]], stor[14]
+  046a0  incr stor[28]
+  046a8  mov @0x3cd4[stor[28]], stor[12]
+  046b4  mov @0x4184[stor[28]], stor[15]
+  046c0  call 42 scriptCalculateCameraValue 0, 0, 0, 0, stor[16]
+  046e8  sub stor[10], stor[16]
+  046f4  abs stor[16]
+  046fc  jmp_cmp <= 800, stor[16], @0x48b4
+  04710  call 42 scriptCalculateCameraValue 0, 0, 1, 0, stor[16]
+  04738  sub stor[11], stor[16]
+  04744  abs stor[16]
+  0474c  jmp_cmp <= 800, stor[16], @0x48b4
+  04760  call 42 scriptCalculateCameraValue 0, 0, 2, 0, stor[16]
+  04788  sub stor[12], stor[16]
+  04794  abs stor[16]
+  0479c  jmp_cmp <= 800, stor[16], @0x48b4
+  047b0  call 42 scriptCalculateCameraValue 1, 0, 0, 0, stor[16]
+  047d8  sub stor[13], stor[16]
+  047e4  abs stor[16]
+  047ec  jmp_cmp <= 800, stor[16], @0x48b4
+  04800  call 42 scriptCalculateCameraValue 1, 0, 1, 0, stor[16]
+  04828  sub stor[14], stor[16]
+  04834  abs stor[16]
+  0483c  jmp_cmp <= 800, stor[16], @0x48b4
+  04850  call 42 scriptCalculateCameraValue 1, 0, 2, 0, stor[16]
+  04878  sub stor[15], stor[16]
+  04884  abs stor[16]
+  0488c  jmp_cmp <= 800, stor[16], @0x48b4
+  048a0  mov 0, var[44]
+  048b0  return 
+L048b4:
+  048b4  mov 20, stor[16]
+  048c0  gosub @0x4e40
+  048c8  mov 0, var[44]
+  048d8  return 
+L048dc:  ; camera 227
+  048dc  mov var[90], stor[28]
+  048e8  mov @0x9754[stor[28]], stor[28]
+  048f4  mov var[46][stor[28]], stor[28]
+  04900  mul 3, stor[28]
+  04910  mov @0x3cd4[stor[28]], stor[10]
+  0491c  mov @0x4184[stor[28]], stor[13]
+  04928  incr stor[28]
+  04930  mov @0x3cd4[stor[28]], stor[11]
+  0493c  mov @0x4184[stor[28]], stor[14]
+  04948  incr stor[28]
+  04950  mov @0x3cd4[stor[28]], stor[12]
+  0495c  mov @0x4184[stor[28]], stor[15]
+  04968  call 42 scriptCalculateCameraValue 0, 0, 0, 0, stor[16]
+  04990  sub stor[10], stor[16]
+  0499c  abs stor[16]
+  049a4  jmp_cmp <= 800, stor[16], @0x4b70
+  049b8  call 42 scriptCalculateCameraValue 0, 0, 1, 0, stor[16]
+  049e0  sub stor[11], stor[16]
+  049ec  abs stor[16]
+  049f4  jmp_cmp <= 800, stor[16], @0x4b70
+  04a08  call 42 scriptCalculateCameraValue 0, 0, 2, 0, stor[16]
+  04a30  sub stor[12], stor[16]
+  04a3c  abs stor[16]
+  04a44  jmp_cmp <= 800, stor[16], @0x4b70
+  04a58  call 42 scriptCalculateCameraValue 1, 0, 0, 0, stor[16]
+  04a80  sub stor[13], stor[16]
+  04a8c  abs stor[16]
+  04a94  jmp_cmp <= 800, stor[16], @0x4b70
+  04aa8  call 42 scriptCalculateCameraValue 1, 0, 1, 0, stor[16]
+  04ad0  sub stor[14], stor[16]
+  04adc  abs stor[16]
+  04ae4  jmp_cmp <= 800, stor[16], @0x4b70
+  04af8  call 42 scriptCalculateCameraValue 1, 0, 2, 0, stor[16]
+  04b20  sub stor[15], stor[16]
+  04b2c  abs stor[16]
+  04b34  jmp_cmp <= 800, stor[16], @0x4b70
+  04b48  call 50 scriptMoveCameraProjectionPlane 0, 320, 4, 0
+  04b5c  mov 0, var[44]
+  04b6c  return 
+L04b70:
+  04b70  call 48 scriptSetCameraProjectionPlaneDistance 320
+  04b78  mov 0, stor[16]
+  04b84  gosub @0x4e40
+  04b8c  mov 0, var[44]
+  04b98  return 
+L04b9c:  ; camera 226
+  04b9c  mov var[90], stor[28]
+  04ba8  mov @0x9754[stor[28]], stor[28]
+  04bb4  mov var[46][stor[28]], stor[28]
+  04bc0  mul 3, stor[28]
+  04bd0  mov @0x3cd4[stor[28]], stor[10]
+  04bdc  mov @0x4184[stor[28]], stor[13]
+  04be8  incr stor[28]
+  04bf0  mov @0x3cd4[stor[28]], stor[11]
+  04bfc  mov @0x4184[stor[28]], stor[14]
+  04c08  incr stor[28]
+  04c10  mov @0x3cd4[stor[28]], stor[12]
+  04c1c  mov @0x4184[stor[28]], stor[15]
+  04c28  call 42 scriptCalculateCameraValue 0, 0, 0, 0, stor[16]
+  04c50  sub stor[10], stor[16]
+  04c5c  abs stor[16]
+  04c64  jmp_cmp <= 800, stor[16], @0x4e1c
+  04c78  call 42 scriptCalculateCameraValue 0, 0, 1, 0, stor[16]
+  04ca0  sub stor[11], stor[16]
+  04cac  abs stor[16]
+  04cb4  jmp_cmp <= 800, stor[16], @0x4e1c
+  04cc8  call 42 scriptCalculateCameraValue 0, 0, 2, 0, stor[16]
+  04cf0  sub stor[12], stor[16]
+  04cfc  abs stor[16]
+  04d04  jmp_cmp <= 800, stor[16], @0x4e1c
+  04d18  call 42 scriptCalculateCameraValue 1, 0, 0, 0, stor[16]
+  04d40  sub stor[13], stor[16]
+  04d4c  abs stor[16]
+  04d54  jmp_cmp <= 800, stor[16], @0x4e1c
+  04d68  call 42 scriptCalculateCameraValue 1, 0, 1, 0, stor[16]
+  04d90  sub stor[14], stor[16]
+  04d9c  abs stor[16]
+  04da4  jmp_cmp <= 800, stor[16], @0x4e1c
+  04db8  call 42 scriptCalculateCameraValue 1, 0, 2, 0, stor[16]
+  04de0  sub stor[15], stor[16]
+  04dec  abs stor[16]
+  04df4  jmp_cmp <= 800, stor[16], @0x4e1c
+  04e08  mov 0, var[44]
+  04e18  return 
+L04e1c:
+  04e1c  mov var[54], stor[16]
+  04e28  gosub @0x4e40
+  04e30  mov 0, var[44]
+  04e3c  return 
+L04e40:
+  04e40  jmp_cmp != 0, stor[16], @0x4ed0
+  04e50  shl 8, stor[10]
+  04e5c  shl 8, stor[11]
+  04e68  shl 8, stor[12]
+  04e74  call 33 scriptCameraSetViewpoint 0, stor[10], stor[11], stor[12], 0
+  04e8c  shl 8, stor[13]
+  04e98  shl 8, stor[14]
+  04ea4  shl 8, stor[15]
+  04eb0  call 34 scriptCameraSetRefpoint 0, stor[13], stor[14], stor[15], 0
+  04ec8  jmp @0x4fa8
+L04ed0:
+  04ed0  shl 8, stor[10]
+  04ee0  shl 8, stor[11]
+  04ef0  shl 8, stor[12]
+  04f00  call 39 scriptCameraAccelerateViewpoint 0, stor[10], stor[11], stor[12], stor[16], 1, 0, 0, 0
+  04f3c  shl 8, stor[13]
+  04f4c  shl 8, stor[14]
+  04f5c  shl 8, stor[15]
+  04f6c  call 40 scriptCameraAccelerateRefpoint 0, stor[13], stor[14], stor[15], stor[16], 1, 0, 0, 0
+L04fa8:
+  04fa8  return 
+L04fb8:
+  04fb8  mod 
+  04fbc  mod_rev 
+  04fc0  .word 0x00000025
+L04fc4:  ; camera 34
+  04fc4  mov 0, stor[28]
+  04fd0  mov @0x4fb8[stor[28]], var[44]
+  04fdc  return 
+L05000:
+  05000  wait 
+  05004  wait 
+  05008  wait 
+  0500c  wait 
+  05010  wait 
+  05014  wait 
+  05018  wait 
+  0501c  wait 
+  05020  rewind 
+L05054:
+  05054  wait 
+  05058  wait 
+  0505c  wait 
+  05060  wait 
+  05064  wait 
+  05068  wait 
+  0506c  wait 
+  05070  rewind 
+L05080:
+  05080  .word 0x00000b40
+L050f8:
+  050f8  .word 0x000004b0
+L05170:
+  05170  entry 0 -> L05194
+  05174  entry 1 -> L054c4
+L05178:  ; camera 35
+  05178  mov var[88], stor[28]
+  05184  gosub_table stor[28], @0x5170
+  05190  return 
+L05194:
+  05194  mov var[90], stor[28]
+  051a0  mov @0x9754[stor[28]], stor[28]
+  051ac  mov var[46][stor[28]], stor[28]
+  051b8  jmp_cmp > 50, stor[28], @0x51f4
+  051c8  sub 50, stor[28]
+  051d4  div 5, stor[28]
+  051e0  mov @0x5054[stor[28]], stor[28]
+  051ec  jmp @0x5230
+L051f4:
+  051f4  div 10, stor[28]
+  05200  mul 4, stor[28]
+  0520c  rand 4, stor[29]
+  05218  add stor[29], stor[28]
+  05224  mov @0x5000[stor[28]], stor[28]
+L05230:
+  05230  jmp_cmp != 1, stor[28], @0x5278
+  05240  call 169 scriptGetBentStat var[81], 53, stor[16]
+  05250  jmp_cmp !& 16, stor[16], @0x5278
+  05264  mov 9, stor[28]
+  05270  jmp @0x52d4
+L05278:
+  05278  call 167 scriptGetCharOrMonsterId var[59], stor[29]
+  05284  jmp_cmp != 7, stor[29], @0x52d4
+  05294  jmp_cmp != 2, stor[28], @0x52b8
+  052a4  mov 8, stor[28]
+  052b0  jmp @0x52d4
+L052b8:
+  052b8  jmp_cmp != 1, stor[28], @0x52d4
+  052c8  mov 7, stor[28]
+L052d4:
+  052d4  mov stor[28], var[85]
+  052e0  mul 3, stor[28]
+  052f0  mov @0x5080[stor[28]], stor[10]
+  052fc  mov @0x50f8[stor[28]], stor[13]
+  05308  incr stor[28]
+  05310  mov @0x5080[stor[28]], stor[11]
+  0531c  mov @0x50f8[stor[28]], stor[14]
+  05328  incr stor[28]
+  05330  mov @0x5080[stor[28]], stor[12]
+  0533c  mov @0x50f8[stor[28]], stor[15]
+  05348  shl 8, stor[10]
+  05358  shl 8, stor[11]
+  05368  shl 8, stor[12]
+  05378  call 39 scriptCameraAccelerateViewpoint 4, stor[10], stor[11], stor[12], 18, 1, 0, 0, 0
+  053b8  call 482 scriptGetBentPos2 var[81], stor[10], stor[11], stor[12]
+  053cc  add stor[10], stor[13]
+  053d8  mov 0, stor[11]
+  053e4  add stor[11], stor[14]
+  053f0  add stor[12], stor[15]
+  053fc  call 169 scriptGetBentStat var[81], 64, stor[16]
+  0540c  mul 100, stor[16]
+  05418  add -1000, stor[16]
+  05428  add stor[16], stor[13]
+  05434  shl 8, stor[13]
+  05444  shl 8, stor[14]
+  05454  shl 8, stor[15]
+  05464  call 40 scriptCameraAccelerateRefpoint 0, stor[13], stor[14], stor[15], 18, 1, 0, 0, 0
+  054a4  call 50 scriptMoveCameraProjectionPlane 0, 640, 16, 0
+  054b8  incr var[88]
+  054c0  return 
+L054c4:
+  054c4  return 
+L054c8:  ; camera 36
+  054c8  jmp @0x5178
+L054d4:  ; camera 37
+  054d4  jmp @0x5178
+L054e0:  ; camera 38
+  054e0  return 
+L054e4:  ; camera 39
+  054e4  return 
+L054e8:  ; camera 40
+  054e8  return 
+L054ec:  ; camera 41
+  054ec  return 
+L054f0:  ; camera 42
+  054f0  return 
+L054f4:  ; camera 43
+  054f4  return 
+L054f8:  ; camera 44
+  054f8  return 
+L054fc:  ; camera 45
+  054fc  return 
+L05500:  ; camera 46
+  05500  return 
+L05504:  ; camera 47
+  05504  return 
+L05508:  ; camera 48
+  05508  return 
+L0550c:  ; camera 49
+  0550c  return 
+L05510:  ; camera 50
+  05510  return 
+L05514:  ; camera 51
+  05514  return 
+L05518:  ; camera 52
+  05518  return 
+L0551c:  ; camera 53
+  0551c  return 
+L05520:  ; camera 54
+  05520  return 
+L05524:  ; camera 55
+  05524  return 
+L05528:  ; camera 56
+  05528  return 
+L0552c:  ; camera 57
+  0552c  return 
+L05530:  ; camera 58
+  05530  return 
+L05534:  ; camera 59
+  05534  return 
+L05538:  ; camera 60
+  05538  return 
+L0553c:  ; camera 61
+  0553c  return 
+L05540:  ; camera 62
+  05540  return 
+L05544:  ; camera 63
+  05544  return 
+L05548:  ; camera 64
+  05548  return 
+L0554c:  ; camera 65
+  0554c  return 
+L05550:  ; camera 66
+  05550  return 
+L05554:
+  05554  entry 0 -> L05580
+  05558  entry 1 -> L055d4
+  0555c  entry 2 -> L05648
+  05560  entry 3 -> L0587c
+L05564:  ; camera 67
+  05564  mov var[88], stor[18]
+  05570  gosub_table stor[18], @0x5554
+  0557c  return 
+L05580:
+  05580  call 33 scriptCameraSetViewpoint 6, -460800, -76800, -716800, var[59]
+  055a8  call 34 scriptCameraSetRefpoint 6, 0, -332800, 0, var[59]
+  055c8  incr var[88]
+  055d0  return 
+L055d4:
+  055d4  call 39 scriptCameraAccelerateViewpoint 6, -234496, -218624, -93952, 47, 0, 0, 0, var[59]
+  0560c  call 36 scriptCameraMoveRefpoint 6, 0, -276480, 0, 0, 42, 0, var[59]
+  0563c  incr var[88]
+  05644  return 
+L05648:
+  05648  mov 39, stor[28]
+  05654  wait stor[28]
+  0565c  call 42 scriptCalculateCameraValue 0, 0, 0, 0, stor[10]
+  05684  call 42 scriptCalculateCameraValue 0, 0, 1, 0, stor[11]
+  056ac  call 42 scriptCalculateCameraValue 0, 0, 2, 0, stor[12]
+  056d4  shl 8, stor[10]
+  056e4  shl 8, stor[11]
+  056f4  shl 8, stor[12]
+  05704  call 33 scriptCameraSetViewpoint 0, stor[10], stor[11], stor[12], 0
+  05720  call 482 scriptGetBentPos2 var[81], stor[13], stor[14], stor[15]
+  05734  call 169 scriptGetBentStat var[81], 64, stor[10]
+  05744  call 169 scriptGetBentStat var[81], 65, stor[11]
+  05754  mul 100, stor[10]
+  05760  mul 100, stor[11]
+  0576c  neg stor[11]
+  05774  add stor[10], stor[13]
+  05780  add stor[11], stor[14]
+  0578c  add 400, stor[15]
+  0579c  add -900, stor[14]
+  057ac  shl 8, stor[13]
+  057bc  shl 8, stor[14]
+  057cc  shl 8, stor[15]
+  057dc  call 40 scriptCameraAccelerateRefpoint 0, stor[13], stor[14], stor[15], 8, 1, 0, 0, 0
+  0581c  add -153600, stor[14]
+  0582c  call 39 scriptCameraAccelerateViewpoint 6, 1492480, stor[14], -1182720, 8, 1, 0, 0, var[81]
+  05870  incr var[88]
+  05878  return 
+L0587c:
+  0587c  return 
+L05880:
+  05880  entry 0 -> L058ac
+  05884  entry 1 -> L05a94
+  05888  entry 2 -> L05a94
+  0588c  entry 3 -> L05a94
+L05890:  ; camera 68
+  05890  mov var[88], stor[18]
+  0589c  gosub_table stor[18], @0x5880
+  058a8  return 
+L058ac:
+  058ac  call 34 scriptCameraSetRefpoint 6, 0, -268288, 0, var[59]
+  058cc  call 482 scriptGetBentPos2 var[81], stor[13], stor[14], stor[15]
+  058e0  add -800, stor[14]
+  058f0  shl 8, stor[13]
+  05900  shl 8, stor[14]
+  05910  shl 8, stor[15]
+  05920  call 33 scriptCameraSetViewpoint 0, stor[13], stor[14], stor[15], var[59]
+  0593c  call 42 scriptCalculateCameraValue 0, 7, 0, var[59], stor[10]
+  05960  call 42 scriptCalculateCameraValue 0, 7, 1, var[59], stor[11]
+  05984  call 42 scriptCalculateCameraValue 0, 7, 2, var[59], stor[12]
+  059a8  add 2348, stor[10]
+  059b8  and 4095, stor[10]
+  059c8  shl 8, stor[10]
+  059d8  shl 8, stor[11]
+  059e8  shl 8, stor[12]
+  059f8  call 33 scriptCameraSetViewpoint 6, 256000, -151040, -605440, var[59]
+  05a20  call 39 scriptCameraAccelerateViewpoint 7, stor[10], 25600, 648704, 46, 1, 0, 1, var[59]
+  05a54  call 40 scriptCameraAccelerateRefpoint 6, 0, -291840, 128000, 46, 1, 0, 1, var[59]
+  05a88  incr var[88]
+  05a90  return 
+L05a94:
+  05a94  return 
+L05a98:  ; camera 69
+  05a98  return 
+L05a9c:  ; camera 70
+  05a9c  return 
+L05aa0:  ; camera 71
+  05aa0  return 
+L05aa4:  ; camera 72
+  05aa4  return 
+L05aa8:  ; camera 73
+  05aa8  return 
+L05aac:  ; camera 74
+  05aac  return 
+L05ab0:  ; camera 75
+  05ab0  return 
+L05ab4:
+  05ab4  entry 0 -> L05afc
+  05ab8  entry 1 -> L05bb0
+L05abc:
+  05abc  .word 0x0000004d
+L05ac8:  ; camera 76
+  05ac8  rand 2, stor[28]
+  05ad8  mov @0x5abc[stor[28]], var[44]
+  05ae4  gosub_table stor[28], @0x5ab4
+  05af0  return 
+L05af4:
+  05af4  entry 0 -> L05b18
+  05af8  entry 1 -> L05bac
+L05afc:  ; camera 77
+  05afc  mov var[88], stor[28]
+  05b08  gosub_table stor[28], @0x5af4
+  05b14  return 
+L05b18:
+  05b18  call 34 scriptCameraSetRefpoint 6, 0, -256000, 0, var[80]
+  05b40  call 33 scriptCameraSetViewpoint 6, -652032, -256000, -492800, var[80]
+  05b68  call 39 scriptCameraAccelerateViewpoint 7, 940544, 50688, 856064, 80, 1, 0, 2, var[80]
+  05ba0  incr var[88]
+  05ba8  return 
+L05bac:
+  05bac  return 
+L05bb0:  ; camera 78
+  05bb0  return 
+L05bb4:  ; camera 79
+  05bb4  return 
+L05bb8:  ; camera 80
+  05bb8  return 
+L05bbc:  ; camera 81
+  05bbc  return 
+L05bc0:
+  05bc0  entry 0 -> L05c04
+  05bc4  entry 1 -> L05cb8
+L05bc8:
+  05bc8  deallocate_other 
+L05bd0:  ; camera 82
+  05bd0  rand 2, stor[28]
+  05be0  mov @0x5bc8[stor[28]], var[44]
+  05bec  gosub_table stor[28], @0x5bc0
+  05bf8  return 
+L05bfc:
+  05bfc  entry 0 -> L05c20
+  05c00  entry 1 -> L05cb4
+L05c04:  ; camera 83
+  05c04  mov var[88], stor[28]
+  05c10  gosub_table stor[28], @0x5bfc
+  05c1c  return 
+L05c20:
+  05c20  call 34 scriptCameraSetRefpoint 6, 0, -358400, 0, var[80]
+  05c48  call 33 scriptCameraSetViewpoint 7, 626688, 61440, 1838080, var[80]
+  05c70  call 39 scriptCameraAccelerateViewpoint 7, 421888, 61440, 1838080, 80, 1, 0, 2, var[80]
+  05ca8  incr var[88]
+  05cb0  return 
+L05cb4:
+  05cb4  return 
+L05cb8:  ; camera 84
+  05cb8  return 
+L05cbc:  ; camera 85
+  05cbc  call 544 scriptGetRelativePosition var[59], -1, stor[10], stor[11], stor[12]
+  05cd8  call 169 scriptGetBentStat var[59], 64, stor[13]
+  05ce8  call 169 scriptGetBentStat var[59], 65, stor[14]
+  05cf8  mul 100, stor[13]
+  05d04  mul 100, stor[14]
+  05d10  neg stor[14]
+  05d18  add stor[13], stor[10]
+  05d24  add stor[14], stor[11]
+  05d30  shl 8, stor[10]
+  05d3c  shl 8, stor[11]
+  05d48  shl 8, stor[12]
+  05d54  call 34 scriptCameraSetRefpoint 0, stor[10], stor[11], stor[12], 0
+  05d6c  call 33 scriptCameraSetViewpoint 5, 486400, 107520, 1518080, 0
+  05d90  call 35 scriptCameraMoveViewpoint 5, 563200, 25600, 1518080, 0, 60, 9, 0
+  05dc0  add -256000, stor[10]
+  05dd0  call 36 scriptCameraMoveRefpoint 0, stor[10], stor[11], stor[12], 0, 60, 0, 0
+  05df4  mov 0, var[44]
+  05e00  return 
+L05e04:  ; camera 86
+  05e04  call 544 scriptGetRelativePosition var[59], -1, stor[10], stor[11], stor[12]
+  05e20  call 169 scriptGetBentStat var[59], 64, stor[13]
+  05e30  call 169 scriptGetBentStat var[59], 65, stor[14]
+  05e40  mul 100, stor[13]
+  05e4c  mul 100, stor[14]
+  05e58  neg stor[14]
+  05e60  add stor[13], stor[10]
+  05e6c  shl 8, stor[10]
+  05e78  shl 8, stor[12]
+  05e84  call 34 scriptCameraSetRefpoint 0, stor[10], -332800, stor[12], 0
+  05ea0  call 33 scriptCameraSetViewpoint 5, 424960, 1024000, 1064960, 0
+  05ec4  call 35 scriptCameraMoveViewpoint 5, 614400, 40960, 1064960, 0, 60, 5, 0
+  05ef4  mov 0, var[44]
+  05f00  return 
+L05f04:  ; camera 87
+  05f04  return 
+L05f40:  ; camera 88
+  05f40  mov 113, var[44]
+  05f4c  jmp @0x6e7c
+L05f58:  ; camera 89
+  05f58  mov 33, var[44]
+  05f64  return 
+L05f68:  ; camera 90
+  05f68  gosub @0x94c4
+  05f70  gosub @0x9554
+  05f78  jmp_cmp != 0, stor[28], @0x5f98
+  05f88  mov 33, var[44]
+  05f94  return 
+L05f98:
+  05f98  shl 8, stor[10]
+  05fa8  shl 8, stor[11]
+  05fb8  shl 8, stor[12]
+  05fc8  shl 8, stor[13]
+  05fd8  shl 8, stor[14]
+  05fe8  shl 8, stor[15]
+  05ff8  call 34 scriptCameraSetRefpoint 0, stor[13], stor[14], stor[15], 0
+  06014  call 33 scriptCameraSetViewpoint 0, stor[10], stor[11], stor[12], 0
+  06030  mov 0, var[44]
+  0603c  return 
+L06040:  ; camera 91
+  06040  return 
+L06044:  ; camera 92
+  06044  return 
+L06048:  ; camera 93
+  06048  return 
+L0604c:  ; camera 94
+  0604c  return 
+L06050:  ; camera 95
+  06050  return 
+L06054:
+  06054  entry 0 -> L06a78
+  06058  entry 1 -> L06db8
+L0605c:
+  0605c  .word 0x0000006d
+L06064:
+  06064  entry 0 -> L066b0
+  06068  entry 1 -> L069e0
+L0606c:
+  0606c  .word 0x00000069
+L06074:
+  06074  entry 0 -> L0644c
+  06078  entry 1 -> L065fc
+L0607c:
+  0607c  .word 0x00000065
+L06084:
+  06084  entry 0 -> L061e8
+  06088  entry 1 -> L06398
+L0608c:
+  0608c  debug97 
+  06090  debug98 
+L06094:  ; camera 96
+  06094  jmp_cmp != -1, var[81], @0x60d0
+  060a8  mov 0, stor[28]
+  060b4  mov @0x605c[stor[28]], var[44]
+  060c0  gosub_table stor[28], @0x6054
+  060cc  return 
+L060d0:
+  060d0  jmp_cmp != -2, var[81], @0x610c
+  060e4  mov 0, stor[28]
+  060f0  mov @0x607c[stor[28]], var[44]
+  060fc  gosub_table stor[28], @0x6074
+  06108  return 
+L0610c:
+  0610c  mov var[81], stor[28]
+  06118  mov stor[stor[stor[0]].28].7, stor[28]
+  06124  and 4, stor[28]
+  06134  jmp_cmp != 4, stor[28], @0x6170
+  06148  mov 0, stor[28]
+  06154  mov @0x606c[stor[28]], var[44]
+  06160  gosub_table stor[28], @0x6064
+  0616c  return 
+L06170:
+  06170  mov 0, stor[28]
+  0617c  mov @0x608c[stor[28]], var[44]
+  06188  gosub_table stor[28], @0x6084
+  06194  return 
+L06198:
+  06198  entry 0 -> L06204
+  0619c  entry 1 -> L06388
+  061a0  entry 2 -> L062b4
+  061a4  entry 3 -> L06388
+  061a8  entry 4 -> L062b4
+  061ac  entry 5 -> L06388
+  061b0  entry 6 -> L062b4
+  061b4  entry 7 -> L06388
+  061b8  entry 8 -> L06388
+  061bc  entry 9 -> L06388
+  061c0  entry 10 -> L06388
+  061c4  entry 11 -> L06388
+  061c8  entry 12 -> L06388
+  061cc  entry 13 -> L06388
+L061d0:
+  061d0  .word 0xffffe4a8
+L061e8:  ; camera 97
+  061e8  mov var[89], stor[28]
+  061f4  gosub_table stor[28], @0x6198
+  06200  return 
+L06204:
+  06204  call 34 scriptCameraSetRefpoint 6, 0, -256000, 0, var[81]
+  0622c  mov @0x61d0, stor[13]
+  06238  shl 8, stor[13]
+  06244  call 33 scriptCameraSetViewpoint 6, stor[13], -640000, 0, var[81]
+  06264  call 35 scriptCameraMoveViewpoint 6, -2432000, -640000, 0, 0, 50, 1, var[81]
+  06294  mov 0, var[88]
+  062a0  incr var[89]
+  062a8  return 
+L062ac:
+  062ac  entry 0 -> L062d0
+  062b0  entry 1 -> L0634c
+L062b4:
+  062b4  mov var[88], stor[28]
+  062c0  gosub_table stor[28], @0x62ac
+  062cc  return 
+L062d0:
+  062d0  mov var[89], stor[28]
+  062dc  div 2, stor[28]
+  062e8  mov @0x61d0[stor[28]], stor[13]
+  062f4  shl 8, stor[13]
+  06300  call 35 scriptCameraMoveViewpoint 6, stor[13], -640000, 0, 0, 1, 1, var[81]
+  0632c  mov 1, stor[28]
+  06338  wait stor[28]
+  06340  incr var[88]
+  06348  return 
+L0634c:
+  0634c  call 35 scriptCameraMoveViewpoint 6, -2432000, -640000, 0, 0, 50, 1, var[81]
+  0637c  incr var[89]
+  06384  return 
+L06388:
+  06388  mov 0, var[88]
+  06394  return 
+L06398:  ; camera 98
+  06398  call 34 scriptCameraSetRefpoint 6, 0, -256000, 0, var[81]
+  063c0  call 33 scriptCameraSetViewpoint 6, -1177600, -640000, 0, var[81]
+  063e4  mov 0, var[44]
+  063f0  return 
+L063f4:  ; camera 99
+  063f4  return 
+L063f8:  ; camera 100
+  063f8  return 
+L063fc:
+  063fc  entry 0 -> L06468
+  06400  entry 1 -> L065ec
+  06404  entry 2 -> L06518
+  06408  entry 3 -> L065ec
+  0640c  entry 4 -> L06518
+  06410  entry 5 -> L065ec
+  06414  entry 6 -> L06518
+  06418  entry 7 -> L065ec
+  0641c  entry 8 -> L065ec
+  06420  entry 9 -> L065ec
+  06424  entry 10 -> L065ec
+  06428  entry 11 -> L065ec
+  0642c  entry 12 -> L065ec
+  06430  entry 13 -> L065ec
+L06434:
+  06434  .word 0xffffe4a8
+L0644c:  ; camera 101
+  0644c  mov var[89], stor[28]
+  06458  gosub_table stor[28], @0x63fc
+  06464  return 
+L06468:
+  06468  call 34 scriptCameraSetRefpoint 0, 588800, -256000, 0, var[81]
+  06490  mov @0x6434, stor[13]
+  0649c  shl 8, stor[13]
+  064a8  call 33 scriptCameraSetViewpoint 4, stor[13], -384000, 0, var[81]
+  064c8  call 35 scriptCameraMoveViewpoint 4, -2432000, -384000, 0, 0, 50, 1, var[81]
+  064f8  mov 0, var[88]
+  06504  incr var[89]
+  0650c  return 
+L06510:
+  06510  entry 0 -> L06534
+  06514  entry 1 -> L065b0
+L06518:
+  06518  mov var[88], stor[28]
+  06524  gosub_table stor[28], @0x6510
+  06530  return 
+L06534:
+  06534  mov var[89], stor[28]
+  06540  div 2, stor[28]
+  0654c  mov @0x6434[stor[28]], stor[13]
+  06558  shl 8, stor[13]
+  06564  call 35 scriptCameraMoveViewpoint 4, stor[13], -384000, 0, 0, 1, 1, var[81]
+  06590  mov 1, stor[28]
+  0659c  wait stor[28]
+  065a4  incr var[88]
+  065ac  return 
+L065b0:
+  065b0  call 35 scriptCameraMoveViewpoint 4, -2432000, -384000, 0, 0, 50, 1, var[81]
+  065e0  incr var[89]
+  065e8  return 
+L065ec:
+  065ec  mov 0, var[88]
+  065f8  return 
+L065fc:  ; camera 102
+  065fc  call 34 scriptCameraSetRefpoint 0, 588800, -256000, 0, var[81]
+  06624  call 33 scriptCameraSetViewpoint 4, -1536000, -640000, 0, var[81]
+  06648  mov 0, var[44]
+  06654  return 
+L06658:  ; camera 103
+  06658  return 
+L0665c:  ; camera 104
+  0665c  return 
+L06660:
+  06660  entry 0 -> L066d8
+  06664  entry 1 -> L069d0
+  06668  entry 2 -> L0689c
+  0666c  entry 3 -> L069d0
+  06670  entry 4 -> L0689c
+  06674  entry 5 -> L069d0
+  06678  entry 6 -> L0689c
+  0667c  entry 7 -> L069d0
+  06680  entry 8 -> L069d0
+  06684  entry 9 -> L069d0
+  06688  entry 10 -> L069d0
+  0668c  entry 11 -> L069d0
+  06690  entry 12 -> L069d0
+  06694  entry 13 -> L069d0
+L06698:
+  06698  .word 0x000020d0
+L066b0:  ; camera 105
+  066b0  mov 0, stor[29]
+  066bc  mov var[89], stor[28]
+  066c8  gosub_table stor[28], @0x6660
+  066d4  return 
+L066d8:
+  066d8  call 482 scriptGetBentPos2 var[81], stor[13], stor[14], stor[15]
+  066ec  call 169 scriptGetBentStat var[81], 64, stor[10]
+  066fc  mul 100, stor[10]
+  06708  add stor[10], stor[13]
+  06714  add stor[29], stor[14]
+  06720  add -1000, stor[13]
+  06730  jmp_cmp > -400, stor[14], @0x6754
+  06744  mov -400, stor[14]
+L06754:
+  06754  shl 8, stor[13]
+  06764  shl 8, stor[14]
+  06774  shl 8, stor[15]
+  06784  call 34 scriptCameraSetRefpoint 0, stor[13], stor[14], stor[15], 0
+  067a0  mov 0, stor[17]
+  067b0  call 169 scriptGetBentStat var[81], 63, stor[16]
+  067c0  jmp_cmp >= 4, stor[16], @0x67e0
+  067d0  mov 4000, stor[17]
+L067e0:
+  067e0  mov @0x6698, stor[13]
+  067ec  add stor[17], stor[13]
+  067f8  shl 8, stor[13]
+  06804  call 33 scriptCameraSetViewpoint 5, 524288, 57600, stor[13], var[81]
+  06828  mov @0x6698, stor[14]
+  06834  add 2000, stor[14]
+  06840  shl 8, stor[14]
+  0684c  call 35 scriptCameraMoveViewpoint 5, 524288, 57600, stor[14], 0, 40, 1, var[81]
+  0687c  mov 0, var[88]
+  06888  incr var[89]
+  06890  return 
+L06894:
+  06894  entry 0 -> L068b8
+  06898  entry 1 -> L06970
+L0689c:
+  0689c  mov var[88], stor[28]
+  068a8  gosub_table stor[28], @0x6894
+  068b4  return 
+L068b8:
+  068b8  mov 0, stor[17]
+  068c8  call 169 scriptGetBentStat var[81], 63, stor[16]
+  068d8  jmp_cmp >= 4, stor[16], @0x68f8
+  068e8  mov 4000, stor[17]
+L068f8:
+  068f8  mov var[89], stor[28]
+  06904  div 2, stor[28]
+  06910  mov @0x6698[stor[28]], stor[13]
+  0691c  add stor[17], stor[13]
+  06928  shl 8, stor[13]
+  06934  call 35 scriptCameraMoveViewpoint 5, 524288, 57600, stor[13], 0, 1, 1, var[81]
+  06964  incr var[88]
+  0696c  return 
+L06970:
+  06970  mov @0x6698, stor[14]
+  0697c  add 2000, stor[14]
+  06988  shl 8, stor[14]
+  06994  call 35 scriptCameraMoveViewpoint 5, 524288, 57600, stor[14], 0, 40, 1, var[81]
+  069c4  incr var[89]
+  069cc  return 
+L069d0:
+  069d0  mov 0, var[88]
+  069dc  return 
+L069e0:  ; camera 106
+  069e0  call 169 scriptGetBentStat var[81], 65, stor[29]
+  069f0  mul 100, stor[29]
+  069fc  neg stor[29]
+  06a04  mov var[89], stor[28]
+  06a10  gosub_table stor[28], @0x6660
+  06a1c  return 
+L06a20:  ; camera 107
+  06a20  return 
+L06a24:  ; camera 108
+  06a24  return 
+L06a28:
+  06a28  entry 0 -> L06a94
+  06a2c  entry 1 -> L06da8
+  06a30  entry 2 -> L06c50
+  06a34  entry 3 -> L06da8
+  06a38  entry 4 -> L06c50
+  06a3c  entry 5 -> L06da8
+  06a40  entry 6 -> L06c50
+  06a44  entry 7 -> L06da8
+  06a48  entry 8 -> L06da8
+  06a4c  entry 9 -> L06da8
+  06a50  entry 10 -> L06da8
+  06a54  entry 11 -> L06da8
+  06a58  entry 12 -> L06da8
+  06a5c  entry 13 -> L06da8
+L06a60:
+  06a60  .word 0x00002904
+L06a78:  ; camera 109
+  06a78  mov var[89], stor[28]
+  06a84  gosub_table stor[28], @0x6a28
+  06a90  return 
+L06a94:
+  06a94  mov 0, stor[27]
+  06aa0  mov 0, stor[28]
+L06aac:
+  06aac  mov var[52][stor[28]], stor[29]
+  06ab8  call 169 scriptGetBentStat stor[29], 63, stor[29]
+  06ac8  jmp_cmp >= 4, stor[29], @0x6ae4
+  06ad8  mov 1, stor[27]
+L06ae4:
+  06ae4  incr stor[28]
+  06aec  jmp_cmp > var[53], stor[28], @0x6aac
+  06afc  mov 0, stor[17]
+  06b0c  mov -400, stor[30]
+  06b1c  jmp_cmp0 == stor[27], @0x6b48
+  06b28  mov 3000, stor[17]
+  06b38  mov -3500, stor[30]
+L06b48:
+  06b48  mov -400, stor[30]
+  06b58  shl 8, stor[30]
+  06b64  call 34 scriptCameraSetRefpoint 0, -983040, stor[30], 0, var[81]
+  06b88  mov @0x6a60, stor[13]
+  06b94  add stor[17], stor[13]
+  06ba0  shl 8, stor[13]
+  06bac  call 33 scriptCameraSetViewpoint 5, 524288, 57600, stor[13], var[81]
+  06bd0  mov @0x6a60, stor[14]
+  06bdc  add 2000, stor[14]
+  06be8  add stor[17], stor[14]
+  06bf4  shl 8, stor[14]
+  06c00  call 35 scriptCameraMoveViewpoint 5, 524288, 57600, stor[14], 0, 40, 1, var[81]
+  06c30  mov 0, var[88]
+  06c3c  incr var[89]
+  06c44  return 
+L06c48:
+  06c48  entry 0 -> L06c6c
+  06c4c  entry 1 -> L06d10
+L06c50:
+  06c50  mov var[88], stor[28]
+  06c5c  gosub_table stor[28], @0x6c48
+  06c68  return 
+L06c6c:
+  06c6c  mov 0, stor[17]
+  06c7c  jmp_cmp0 == stor[27], @0x6c98
+  06c88  mov 3000, stor[17]
+L06c98:
+  06c98  mov var[89], stor[28]
+  06ca4  div 2, stor[28]
+  06cb0  mov @0x6a60[stor[28]], stor[13]
+  06cbc  add stor[17], stor[13]
+  06cc8  shl 8, stor[13]
+  06cd4  call 35 scriptCameraMoveViewpoint 5, 524288, 57600, stor[13], 0, 1, 1, var[81]
+  06d04  incr var[88]
+  06d0c  return 
+L06d10:
+  06d10  mov 0, stor[17]
+  06d20  jmp_cmp0 == stor[27], @0x6d3c
+  06d2c  mov 3000, stor[17]
+L06d3c:
+  06d3c  mov @0x6a60, stor[14]
+  06d48  add 2000, stor[14]
+  06d54  add stor[17], stor[14]
+  06d60  shl 8, stor[14]
+  06d6c  call 35 scriptCameraMoveViewpoint 5, 524288, 57600, stor[14], 0, 40, 1, var[81]
+  06d9c  incr var[89]
+  06da4  return 
+L06da8:
+  06da8  mov 0, var[88]
+  06db4  return 
+L06db8:  ; camera 110
+  06db8  call 34 scriptCameraSetRefpoint 0, -983040, -102400, 0, var[81]
+  06de0  call 33 scriptCameraSetViewpoint 4, 3328000, 57600, 0, var[81]
+  06e04  mov 0, var[44]
+  06e10  return 
+L06e14:  ; camera 111
+  06e14  return 
+L06e18:  ; camera 112
+  06e18  return 
+L06e1c:
+  06e1c  entry 0 -> L06f90
+  06e20  entry 1 -> L0701c
+  06e24  entry 2 -> L070f0
+L06e28:
+  06e28  .word 0x00000072
+L06e34:
+  06e34  entry 0 -> L07180
+  06e38  entry 1 -> L07248
+  06e3c  entry 2 -> L072dc
+L06e40:
+  06e40  .word 0x00000076
+L06e4c:
+  06e4c  entry 0 -> L07374
+  06e50  entry 1 -> L074d8
+  06e54  entry 2 -> L07608
+L06e58:
+  06e58  .word 0x0000007a
+L06e64:
+  06e64  entry 0 -> L07768
+  06e68  entry 1 -> L07898
+  06e6c  entry 2 -> L079c8
+L06e70:
+  06e70  .word 0x0000007e
+L06e7c:  ; camera 113
+  06e7c  jmp_cmp != -1, var[81], @0x6ebc
+  06e90  rand 3, stor[28]
+  06ea0  mov @0x6e70[stor[28]], var[44]
+  06eac  gosub_table stor[28], @0x6e64
+  06eb8  return 
+L06ebc:
+  06ebc  jmp_cmp != -2, var[81], @0x6efc
+  06ed0  rand 3, stor[28]
+  06ee0  mov @0x6e40[stor[28]], var[44]
+  06eec  gosub_table stor[28], @0x6e34
+  06ef8  return 
+L06efc:
+  06efc  mov var[81], stor[28]
+  06f08  mov stor[stor[stor[0]].28].7, stor[28]
+  06f14  and 4, stor[28]
+  06f24  jmp_cmp != 4, stor[28], @0x6f64
+  06f38  rand 3, stor[28]
+  06f48  mov @0x6e58[stor[28]], var[44]
+  06f54  gosub_table stor[28], @0x6e4c
+  06f60  return 
+L06f64:
+  06f64  rand 3, stor[28]
+  06f74  mov @0x6e28[stor[28]], var[44]
+  06f80  gosub_table stor[28], @0x6e1c
+  06f8c  return 
+L06f90:  ; camera 114
+  06f90  call 33 scriptCameraSetViewpoint 6, -1100800, -532480, -250880, var[81]
+  06fb8  call 34 scriptCameraSetRefpoint 6, 0, -307200, 0, var[81]
+  06fd8  call 35 scriptCameraMoveViewpoint 6, -1536000, -532480, -419840, 0, 75, 0, var[81]
+  0700c  mov 0, var[44]
+  07018  return 
+L0701c:  ; camera 115
+  0701c  call 34 scriptCameraSetRefpoint 6, 0, -200192, 852480, var[81]
+  07040  call 33 scriptCameraSetViewpoint 4, -911360, -193280, 148480, var[81]
+  07068  call 40 scriptCameraAccelerateRefpoint 6, 0, -200192, -71680, 20, 1, 0, 0, var[81]
+  07098  mov 20, stor[28]
+  070a4  wait stor[28]
+  070ac  call 35 scriptCameraMoveViewpoint 4, -911360, -193280, -512000, 0, 85, 0, var[81]
+  070e0  mov 0, var[44]
+  070ec  return 
+L070f0:  ; camera 116
+  070f0  call 34 scriptCameraSetRefpoint 6, 0, -266240, 0, var[81]
+  07110  call 33 scriptCameraSetViewpoint 7, 939776, 82432, 2560000, var[81]
+  07138  call 35 scriptCameraMoveViewpoint 7, 170240, 82432, 1058816, 0, 100, 1, var[81]
+  0716c  mov 0, var[44]
+  07178  return 
+L0717c:  ; camera 117
+  0717c  return 
+L07180:  ; camera 118
+  07180  call 34 scriptCameraSetRefpoint 0, 512000, -204800, -102400, var[81]
+  071a8  call 33 scriptCameraSetViewpoint 0, -512000, -588800, -601600, var[81]
+  071d0  call 35 scriptCameraMoveViewpoint 0, -1408000, -921600, -1041920, 0, 100, 1, var[81]
+  07204  call 36 scriptCameraMoveRefpoint 0, 512000, -499200, -102400, 0, 100, 1, var[81]
+  07238  mov 0, var[44]
+  07244  return 
+L07248:  ; camera 119
+  07248  call 34 scriptCameraSetRefpoint 0, 512000, -238080, 0, var[81]
+  07270  call 33 scriptCameraSetViewpoint 5, 921600, 11264, 1362944, var[81]
+  07298  call 35 scriptCameraMoveViewpoint 5, 143360, 11264, 1362944, 0, 100, 1, var[81]
+  072cc  mov 0, var[44]
+  072d8  return 
+L072dc:  ; camera 120
+  072dc  call 34 scriptCameraSetRefpoint 0, 512000, -322560, 0, var[81]
+  07304  call 33 scriptCameraSetViewpoint 0, -1525760, -995840, 870400, var[81]
+  0732c  call 35 scriptCameraMoveViewpoint 0, -768000, -529920, 0, 0, 100, 1, var[81]
+  07360  mov 0, var[44]
+  0736c  return 
+L07370:  ; camera 121
+  07370  return 
+L07374:  ; camera 122
+  07374  call 169 scriptGetBentStat var[81], 63, stor[28]
+  07384  jmp_cmp >= 4, stor[28], @0x744c
+  07394  call 34 scriptCameraSetRefpoint 6, 0, -768000, 0, var[81]
+  073b4  call 33 scriptCameraSetViewpoint 6, 2309120, -588800, -903680, var[81]
+  073dc  call 35 scriptCameraMoveViewpoint 6, 2979840, -506880, -1154560, 0, 100, 0, var[81]
+  07410  call 36 scriptCameraMoveRefpoint 6, 0, -1013760, 0, 0, 100, 0, var[81]
+  07444  jmp @0x74c8
+L0744c:
+  0744c  call 34 scriptCameraSetRefpoint 6, 0, -235520, 0, var[81]
+  0746c  call 33 scriptCameraSetViewpoint 6, 936960, -599040, -645120, var[81]
+  07494  call 35 scriptCameraMoveViewpoint 6, 2246400, -1108480, -1546240, 0, 100, 1, var[81]
+L074c8:
+  074c8  mov 0, var[44]
+  074d4  return 
+L074d8:  ; camera 123
+  074d8  call 169 scriptGetBentStat var[81], 63, stor[28]
+  074e8  jmp_cmp >= 4, stor[28], @0x757c
+  074f8  call 34 scriptCameraSetRefpoint 6, 0, -878080, 0, var[81]
+  07518  call 33 scriptCameraSetViewpoint 7, 435200, 32000, 3084800, var[81]
+  07540  call 35 scriptCameraMoveViewpoint 7, 588800, 32000, 3084800, 0, 100, 1, var[81]
+  07574  jmp @0x75f8
+L0757c:
+  0757c  call 34 scriptCameraSetRefpoint 6, 0, -332800, 0, var[81]
+  0759c  call 33 scriptCameraSetViewpoint 7, 401920, 78336, 1702400, var[81]
+  075c4  call 35 scriptCameraMoveViewpoint 7, 640000, 78336, 1702400, 0, 100, 1, var[81]
+L075f8:
+  075f8  mov 0, var[44]
+  07604  return 
+L07608:  ; camera 124
+  07608  call 169 scriptGetBentStat var[81], 63, stor[28]
+  07618  jmp_cmp >= 4, stor[28], @0x76d8
+  07628  call 34 scriptCameraSetRefpoint 6, 0, -1157120, 0, var[81]
+  07648  call 33 scriptCameraSetViewpoint 6, 3507200, -588800, 1822720, var[81]
+  07670  call 35 scriptCameraMoveViewpoint 6, 2487296, -419840, 1290240, 0, 100, 1, var[81]
+  076a4  call 36 scriptCameraMoveRefpoint 6, 0, -1013760, 0, 0, 100, 1, var[81]
+  076d0  jmp @0x7754
+L076d8:
+  076d8  call 34 scriptCameraSetRefpoint 6, 0, -332800, 0, var[81]
+  076f8  call 33 scriptCameraSetViewpoint 7, 401920, 78336, 1702400, var[81]
+  07720  call 35 scriptCameraMoveViewpoint 7, 640000, 78336, 1702400, 0, 100, 1, var[81]
+L07754:
+  07754  mov 0, var[44]
+  07760  return 
+L07764:  ; camera 125
+  07764  return 
+L07768:  ; camera 126
+  07768  gosub @0x9b18
+  07770  jmp_cmp >= 4, stor[28], @0x7808
+  07780  call 34 scriptCameraSetRefpoint 0, -983040, -706560, 0, var[81]
+  077a4  call 33 scriptCameraSetViewpoint 0, 1059840, -289280, -325120, var[81]
+  077cc  call 35 scriptCameraMoveViewpoint 0, 1958400, -289280, -325120, 0, 100, 1, var[81]
+  07800  jmp @0x7888
+L07808:
+  07808  call 34 scriptCameraSetRefpoint 0, -983040, -232960, 0, var[81]
+  0782c  call 33 scriptCameraSetViewpoint 0, 606720, -360960, -325120, var[81]
+  07854  call 35 scriptCameraMoveViewpoint 0, 1305600, -360960, -325120, 0, 100, 1, var[81]
+L07888:
+  07888  mov 0, var[44]
+  07894  return 
+L07898:  ; camera 127
+  07898  gosub @0x9b18
+  078a0  jmp_cmp >= 4, stor[28], @0x7938
+  078b0  call 34 scriptCameraSetRefpoint 0, -983040, -875520, 0, var[81]
+  078d4  call 33 scriptCameraSetViewpoint 5, 440320, 1031680, 2690560, var[81]
+  078fc  call 35 scriptCameraMoveViewpoint 5, 588800, 1031680, 2690560, 0, 100, 1, var[81]
+  07930  jmp @0x79b8
+L07938:
+  07938  call 34 scriptCameraSetRefpoint 0, -983040, -337920, 0, var[81]
+  0795c  call 33 scriptCameraSetViewpoint 5, 440320, 19200, 1702400, var[81]
+  07984  call 35 scriptCameraMoveViewpoint 5, 588800, 19200, 1702400, 0, 100, 1, var[81]
+L079b8:
+  079b8  mov 0, var[44]
+  079c4  return 
+L079c8:  ; camera 128
+  079c8  gosub @0x9b18
+  079d0  jmp_cmp >= 4, stor[28], @0x7a98
+  079e0  call 34 scriptCameraSetRefpoint 0, -983040, -1044480, 0, var[81]
+  07a04  call 33 scriptCameraSetViewpoint 0, 1356800, 0, 1448960, var[81]
+  07a2c  call 36 scriptCameraMoveRefpoint 0, -983040, -854016, 0, 0, 100, 1, var[81]
+  07a5c  call 35 scriptCameraMoveViewpoint 0, 640000, 0, 957440, 0, 100, 1, var[81]
+  07a90  jmp @0x7b18
+L07a98:
+  07a98  call 34 scriptCameraSetRefpoint 0, -983040, -281600, 0, var[81]
+  07abc  call 33 scriptCameraSetViewpoint 0, 1436160, -1126400, 1364480, var[81]
+  07ae4  call 35 scriptCameraMoveViewpoint 0, 590080, -1126400, 769280, 0, 100, 1, var[81]
+L07b18:
+  07b18  mov 0, var[44]
+  07b24  return 
+L07b28:  ; camera 129
+  07b28  return 
+L07b2c:  ; camera 130
+  07b2c  return 
+L07b30:  ; camera 131
+  07b30  return 
+L07b34:  ; camera 132
+  07b34  return 
+L07b38:  ; camera 133
+  07b38  return 
+L07b3c:  ; camera 134
+  07b3c  return 
+L07b40:  ; camera 135
+  07b40  return 
+L07b44:  ; camera 136
+  07b44  return 
+L07b48:  ; camera 137
+  07b48  return 
+L07b4c:  ; camera 138
+  07b4c  return 
+L07b50:  ; camera 139
+  07b50  return 
+L07b54:
+  07b54  entry 0 -> L07ba8
+  07b58  entry 1 -> L07c40
+  07b5c  entry 2 -> L07d28
+  07b60  entry 3 -> L000c0
+L07b64:
+  07b64  .word 0x0000008d
+L07b74:  ; camera 140
+  07b74  rand 4, stor[28]
+  07b84  mov @0x7b64[stor[28]], var[44]
+  07b90  gosub_table stor[28], @0x7b54
+  07b9c  return 
+L07ba0:
+  07ba0  entry 0 -> L07bc4
+  07ba4  entry 1 -> L07c34
+L07ba8:  ; camera 141
+  07ba8  mov var[88], stor[28]
+  07bb4  gosub_table stor[28], @0x7ba0
+  07bc0  return 
+L07bc4:
+  07bc4  call 39 scriptCameraAccelerateViewpoint 6, -673280, -640000, -865280, 25, 1, 0, 0, var[81]
+  07bf8  call 40 scriptCameraAccelerateRefpoint 6, -217600, -307200, 0, 20, 1, 0, 0, var[81]
+  07c28  incr var[88]
+  07c30  return 
+L07c34:
+  07c34  return 
+L07c38:
+  07c38  entry 0 -> L07c5c
+  07c3c  entry 1 -> L07d1c
+L07c40:  ; camera 142
+  07c40  mov var[88], stor[28]
+  07c4c  gosub_table stor[28], @0x7c38
+  07c58  return 
+L07c5c:
+  07c5c  call 33 scriptCameraSetViewpoint 0, 1720320, -1239040, -1041920, 0
+  07c84  call 34 scriptCameraSetRefpoint 0, 20480, -202240, -25600, 0
+  07cac  call 39 scriptCameraAccelerateViewpoint 6, 494080, -609280, -591360, 25, 1, 0, 0, var[81]
+  07ce0  call 40 scriptCameraAccelerateRefpoint 6, -163840, -202240, 0, 20, 1, 0, 0, var[81]
+  07d10  incr var[88]
+  07d18  return 
+L07d1c:
+  07d1c  return 
+L07d20:
+  07d20  entry 0 -> L07d44
+  07d24  entry 1 -> L07df4
+L07d28:  ; camera 143
+  07d28  mov var[88], stor[28]
+  07d34  gosub_table stor[28], @0x7d20
+  07d40  return 
+L07d44:
+  07d44  call 34 scriptCameraSetRefpoint 6, 0, -332800, 0, var[59]
+  07d60  call 33 scriptCameraSetViewpoint 5, 524288, 32000, 912384, var[81]
+  07d84  call 40 scriptCameraAccelerateRefpoint 6, -97280, -332800, 0, 20, 1, 0, 0, var[81]
+  07db4  call 39 scriptCameraAccelerateViewpoint 5, 262144, 32000, 911872, 25, 1, 0, 2, var[81]
+  07de8  incr var[88]
+  07df0  return 
+L07df4:
+  07df4  return 
+L07df8:
+  07df8  entry 0 -> L07e54
+  07dfc  entry 1 -> L07f80
+  07e00  entry 2 -> L08064
+  07e04  entry 3 -> L000c0
+L07e08:
+  07e08  .word 0x00000091
+L07e18:  ; camera 144
+  07e18  rand 4, stor[28]
+  07e28  mov @0x7e08[stor[28]], var[44]
+  07e34  gosub_table stor[28], @0x7df8
+  07e40  return 
+L07e44:
+  07e44  entry 0 -> L07e70
+  07e48  entry 1 -> L07f6c
+  07e4c  entry 2 -> L07ef0
+  07e50  entry 3 -> L07f6c
+L07e54:  ; camera 145
+  07e54  mov var[89], stor[28]
+  07e60  gosub_table stor[28], @0x7e44
+  07e6c  return 
+L07e70:
+  07e70  call 34 scriptCameraSetRefpoint 6, 0, -307200, 0, var[59]
+  07e8c  call 33 scriptCameraSetViewpoint 6, 584448, -76800, -604416, var[59]
+  07eb0  call 39 scriptCameraAccelerateViewpoint 6, 271360, -76800, -204800, 80, 1, 0, 0, var[59]
+  07ee4  incr var[89]
+  07eec  return 
+L07ef0:
+  07ef0  call 34 scriptCameraSetRefpoint 6, -614400, -307200, 0, var[81]
+  07f10  call 33 scriptCameraSetViewpoint 6, -652800, -302080, -832000, var[81]
+  07f34  call 40 scriptCameraAccelerateRefpoint 6, 0, -307200, 0, 15, 1, 0, 0, var[81]
+  07f60  incr var[89]
+  07f68  return 
+L07f6c:
+  07f6c  return 
+L07f70:
+  07f70  entry 0 -> L07f9c
+  07f74  entry 1 -> L08054
+  07f78  entry 2 -> L08014
+  07f7c  entry 3 -> L08054
+L07f80:  ; camera 146
+  07f80  mov var[89], stor[28]
+  07f8c  gosub_table stor[28], @0x7f70
+  07f98  return 
+L07f9c:
+  07f9c  call 34 scriptCameraSetRefpoint 6, 0, -256000, 0, var[59]
+  07fb8  call 33 scriptCameraSetViewpoint 6, 768000, -256000, 0, var[59]
+  07fd8  call 39 scriptCameraAccelerateViewpoint 6, 460800, -256000, 0, 80, 1, 0, 0, var[59]
+  08008  incr var[89]
+  08010  return 
+L08014:
+  08014  call 39 scriptCameraAccelerateViewpoint 6, 1100800, -547840, 0, 20, 1, 0, 0, var[81]
+  08048  incr var[89]
+  08050  return 
+L08054:
+  08054  return 
+L08058:
+  08058  entry 0 -> L08080
+  0805c  entry 1 -> L08130
+  08060  entry 2 -> L08130
+L08064:  ; camera 147
+  08064  mov var[88], stor[28]
+  08070  gosub_table stor[28], @0x8058
+  0807c  return 
+L08080:
+  08080  call 34 scriptCameraSetRefpoint 6, 0, -256000, 0, var[59]
+  0809c  call 33 scriptCameraSetViewpoint 7, 262144, 81664, 1185280, var[59]
+  080c0  call 39 scriptCameraAccelerateViewpoint 7, 0, 102912, 1280000, 40, 1, 0, 2, var[59]
+  080f4  call 40 scriptCameraAccelerateRefpoint 6, -939520, -256000, 0, 40, 1, 0, 0, var[81]
+  08124  incr var[88]
+  0812c  return 
+L08130:
+  08130  return 
+L08134:
+  08134  entry 0 -> L08188
+  08138  entry 1 -> L0828c
+  0813c  entry 2 -> L08360
+  08140  entry 3 -> L000c0
+L08144:
+  08144  .word 0x00000095
+L08154:  ; camera 148
+  08154  rand 4, stor[28]
+  08164  mov @0x8144[stor[28]], var[44]
+  08170  gosub_table stor[28], @0x8134
+  0817c  return 
+L08180:
+  08180  entry 0 -> L081a4
+  08184  entry 1 -> L08280
+L08188:  ; camera 149
+  08188  mov var[88], stor[28]
+  08194  gosub_table stor[28], @0x8180
+  081a0  return 
+L081a4:
+  081a4  call 482 scriptGetBentPos2 var[59], stor[13], stor[14], stor[15]
+  081b8  call 835 scriptGetBentDimension var[59], 1, stor[14]
+  081c8  neg stor[14]
+  081d0  add 100, stor[14]
+  081e0  shl 8, stor[13]
+  081ec  shl 8, stor[14]
+  081f8  shl 8, stor[15]
+  08204  call 34 scriptCameraSetRefpoint 0, stor[13], stor[14], stor[15], 0
+  0821c  call 33 scriptCameraSetViewpoint 4, 253440, 199680, -378880, var[59]
+  08240  call 39 scriptCameraAccelerateViewpoint 5, 687872, 978944, 497152, 110, 1, 0, 1, var[59]
+  08274  incr var[88]
+  0827c  return 
+L08280:
+  08280  return 
+L08284:
+  08284  entry 0 -> L082a8
+  08288  entry 1 -> L0834c
+L0828c:  ; camera 150
+  0828c  mov var[88], stor[28]
+  08298  gosub_table stor[28], @0x8284
+  082a4  return 
+L082a8:
+  082a8  call 34 scriptCameraSetRefpoint 6, 0, -399360, 0, var[59]
+  082c4  call 33 scriptCameraSetViewpoint 6, 686080, -1090560, 0, var[59]
+  082e4  call 39 scriptCameraAccelerateViewpoint 6, 1346560, -409600, 0, 60, 1, 0, 0, var[59]
+  08314  call 40 scriptCameraAccelerateRefpoint 6, 0, -307200, 0, 20, 1, 0, 0, var[59]
+  08340  incr var[88]
+  08348  return 
+L0834c:
+  0834c  return 
+L08350:
+  08350  entry 0 -> L0837c
+  08354  entry 1 -> L0842c
+  08358  entry 2 -> L08468
+  0835c  entry 3 -> L0850c
+L08360:  ; camera 151
+  08360  mov var[89], stor[28]
+  0836c  gosub_table stor[28], @0x8350
+  08378  return 
+L0837c:
+  0837c  call 34 scriptCameraSetRefpoint 6, 0, -248320, 0, var[59]
+  08398  call 33 scriptCameraSetViewpoint 6, 1280000, -384000, 0, var[59]
+  083b8  call 39 scriptCameraAccelerateViewpoint 6, 512000, -384000, 0, 30, 1, 0, 0, var[59]
+  083e8  call 40 scriptCameraAccelerateRefpoint 6, 0, -409600, 0, 30, 1, 0, 0, var[59]
+  08414  mov 20, stor[29]
+  08420  incr var[89]
+  08428  return 
+L0842c:
+  0842c  decr stor[29]
+  08434  jmp_cmp0 == stor[29], @0x8444
+  08440  return 
+L08444:
+  08444  call 6 scriptStartFadeEffect 3, 10
+  08450  mov 10, stor[29]
+  0845c  incr var[89]
+  08464  return 
+L08468:
+  08468  decr stor[29]
+  08470  jmp_cmp0 == stor[29], @0x8480
+  0847c  return 
+L08480:
+  08480  call 6 scriptStartFadeEffect 4, 10
+  0848c  call 34 scriptCameraSetRefpoint 6, 0, -307200, 0, var[59]
+  084a8  call 33 scriptCameraSetViewpoint 7, 665600, 140032, 969216, var[59]
+  084cc  call 35 scriptCameraMoveViewpoint 7, 256000, 64000, 1280000, 0, 40, 10, var[59]
+  08500  incr var[89]
+  08508  return 
+L0850c:
+  0850c  return 
+L08510:  ; camera 152
+  08510  return 
+L08514:  ; camera 153
+  08514  return 
+L08518:  ; camera 154
+  08518  return 
+L0851c:  ; camera 155
+  0851c  return 
+L08520:  ; camera 156
+  08520  return 
+L08524:  ; camera 157
+  08524  return 
+L08528:  ; camera 158
+  08528  return 
+L0852c:  ; camera 159
+  0852c  return 
+L08530:  ; camera 160
+  08530  return 
+L08534:  ; camera 161
+  08534  return 
+L08538:  ; camera 162
+  08538  return 
+L0853c:  ; camera 163
+  0853c  return 
+L08540:  ; camera 164
+  08540  return 
+L08544:  ; camera 165
+  08544  return 
+L08548:  ; camera 166
+  08548  return 
+L0854c:  ; camera 167
+  0854c  return 
+L08550:  ; camera 168
+  08550  return 
+L08554:  ; camera 169
+  08554  return 
+L08558:  ; camera 170
+  08558  return 
+L0855c:  ; camera 171
+  0855c  return 
+L08560:  ; camera 172
+  08560  return 
+L08564:  ; camera 173
+  08564  return 
+L08568:  ; camera 174
+  08568  return 
+L0856c:  ; camera 175
+  0856c  return 
+L08570:  ; camera 176
+  08570  return 
+L08574:  ; camera 177
+  08574  return 
+L08578:  ; camera 178
+  08578  return 
+L0857c:  ; camera 179
+  0857c  return 
+L08580:  ; camera 180
+  08580  return 
+L08584:  ; camera 181
+  08584  return 
+L08588:  ; camera 182
+  08588  return 
+L0858c:  ; camera 183
+  0858c  return 
+L08590:  ; camera 184
+  08590  return 
+L08594:  ; camera 185
+  08594  return 
+L08598:  ; camera 186
+  08598  return 
+L0859c:  ; camera 187
+  0859c  return 
+L085a0:  ; camera 188
+  085a0  return 
+L085a4:  ; camera 189
+  085a4  return 
+L085a8:  ; camera 190
+  085a8  return 
+L085ac:  ; camera 191
+  085ac  return 
+L085b0:  ; camera 192
+  085b0  return 
+L085b4:  ; camera 193
+  085b4  return 
+L085b8:  ; camera 194
+  085b8  return 
+L085bc:
+  085bc  .word 0x000000c4
+L085c8:
+  085c8  .word 0x000000c7
+L085d0:  ; camera 195
+  085d0  mov var[59], stor[28]
+  085dc  mov stor[stor[stor[0]].28].7, stor[28]
+  085e8  and 4, stor[28]
+  085f8  jmp_cmp != 4, stor[28], @0x8630
+  0860c  rand 2, stor[28]
+  0861c  mov @0x85c8[stor[28]], var[44]
+  08628  jmp @0x864c
+L08630:
+  08630  rand 3, stor[28]
+  08640  mov @0x85bc[stor[28]], var[44]
+L0864c:
+  0864c  mov 0, var[88]
+  08658  return 
+L0865c:
+  0865c  entry 0 -> L08684
+  08660  entry 1 -> L0881c
+  08664  entry 2 -> L08a08
+L08668:  ; camera 196
+  08668  mov var[88], stor[18]
+  08674  gosub_table stor[18], @0x865c
+  08680  return 
+L08684:
+  08684  mov 1024, stor[21]
+  08694  call 482 scriptGetBentPos2 var[59], stor[13], stor[14], stor[15]
+  086a8  shl 8, stor[13]
+  086b8  shl 8, stor[14]
+  086c8  shl 8, stor[15]
+  086d8  call 34 scriptCameraSetRefpoint 0, stor[13], stor[14], stor[15], 0
+  086f4  call 482 scriptGetBentPos2 var[59], stor[13], stor[14], stor[15]
+  08708  call 835 scriptGetBentDimension var[59], 1, stor[14]
+  08718  neg stor[14]
+  08720  shl 8, stor[13]
+  08730  shl 8, stor[14]
+  08740  shl 8, stor[15]
+  08750  call 36 scriptCameraMoveRefpoint 0, stor[13], stor[14], stor[15], 0, 92, 0, 0
+  08780  call 482 scriptGetBentPos2 var[59], stor[10], stor[11], stor[12]
+  08794  sub 8192, stor[10]
+  087a4  sub 2048, stor[10]
+  087b4  mov -11752, stor[11]
+  087c4  shl 8, stor[10]
+  087d4  shl 8, stor[11]
+  087e4  shl 8, stor[12]
+  087f4  call 33 scriptCameraSetViewpoint 0, stor[10], stor[11], stor[12], 0
+  08810  incr var[88]
+  08818  return 
+L0881c:
+  0881c  cos_12 stor[21], stor[24]
+  08828  neg stor[24]
+  08830  mul 9884, stor[24]
+  08840  shr 12, stor[24]
+  08850  mov 8192, stor[25]
+  08860  div 92, stor[25]
+  08870  shl 8, stor[25]
+  08880  add stor[25], stor[10]
+  0888c  add -11752, stor[24]
+  0889c  shl 8, stor[24]
+  088ac  call 33 scriptCameraSetViewpoint 0, stor[10], stor[24], stor[12], 0
+  088c8  mov 1024, stor[25]
+  088d8  div 92, stor[25]
+  088e8  add stor[25], stor[21]
+  088f4  jmp_cmp < 2048, stor[21], @0x890c
+  08908  return 
+L0890c:
+  0890c  call 42 scriptCalculateCameraValue 0, 5, 0, 0, stor[10]
+  08934  call 42 scriptCalculateCameraValue 0, 5, 1, 0, stor[11]
+  0895c  call 42 scriptCalculateCameraValue 0, 5, 2, 0, stor[12]
+  08984  shl 8, stor[10]
+  08994  shl 8, stor[11]
+  089a4  shl 8, stor[12]
+  089b4  mov 10, stor[28]
+  089c4  shl 8, stor[28]
+  089d4  rand 2, stor[19]
+  089e4  jmp_cmp0 == stor[19], @0x89f8
+  089f0  jmp @0x8a00
+L089f8:
+  089f8  neg stor[28]
+L08a00:
+  08a00  incr var[88]
+L08a08:
+  08a08  return 
+L08a0c:
+  08a0c  entry 0 -> L08a2c
+L08a10:  ; camera 197
+  08a10  mov var[88], stor[18]
+  08a1c  gosub_table stor[18], @0x8a0c
+  08a28  return 
+L08a2c:
+  08a2c  call 482 scriptGetBentPos2 var[59], stor[13], stor[14], stor[15]
+  08a40  call 835 scriptGetBentDimension var[59], 1, stor[14]
+  08a50  neg stor[14]
+  08a58  shl 8, stor[13]
+  08a64  shl 8, stor[14]
+  08a70  shl 8, stor[15]
+  08a7c  call 34 scriptCameraSetRefpoint 0, stor[13], stor[14], stor[15], 0
+  08a94  call 835 scriptGetBentDimension var[59], 1, stor[14]
+  08aa4  neg stor[14]
+  08aac  add 300, stor[14]
+  08abc  shl 8, stor[14]
+  08ac8  call 33 scriptCameraSetViewpoint 6, -345600, stor[14], -240640, var[59]
+  08ae8  call 35 scriptCameraMoveViewpoint 6, -1702400, -691200, 1231360, 0, 120, 0, var[59]
+  08b18  call 835 scriptGetBentDimension var[59], 1, stor[14]
+  08b28  neg stor[14]
+  08b30  add -1100, stor[14]
+  08b40  shl 8, stor[14]
+  08b4c  call 36 scriptCameraMoveRefpoint 6, 0, stor[14], 0, 0, 120, 0, var[59]
+  08b70  mov 0, var[44]
+  08b7c  return 
+L08b80:
+  08b80  entry 0 -> L08ba4
+  08b84  entry 1 -> L08d48
+L08b88:  ; camera 198
+  08b88  mov var[88], stor[18]
+  08b94  gosub_table stor[18], @0x8b80
+  08ba0  return 
+L08ba4:
+  08ba4  call 34 scriptCameraSetRefpoint 6, 0, -614400, 0, var[59]
+  08bcc  call 33 scriptCameraSetViewpoint 7, 204800, 28160, 1725440, var[59]
+  08bf4  mov -3840, stor[28]
+  08c04  mov -15360, stor[29]
+  08c14  call 482 scriptGetBentPos2 var[59], stor[13], stor[14], stor[15]
+  08c28  call 835 scriptGetBentDimension var[59], 1, stor[14]
+  08c38  neg stor[14]
+  08c40  shl 8, stor[13]
+  08c50  shl 8, stor[14]
+  08c60  shl 8, stor[15]
+  08c70  call 40 scriptCameraAccelerateRefpoint 0, stor[13], stor[14], stor[15], 100, 1, 0, 0, 0
+  08ca0  call 42 scriptCalculateCameraValue 0, 7, 0, var[59], stor[10]
+  08cc4  call 42 scriptCalculateCameraValue 0, 7, 1, var[59], stor[11]
+  08ce8  call 42 scriptCalculateCameraValue 0, 7, 2, var[59], stor[12]
+  08d0c  shl 8, stor[10]
+  08d1c  shl 8, stor[11]
+  08d2c  shl 8, stor[12]
+  08d3c  incr var[88]
+  08d44  return 
+L08d48:
+  08d48  add stor[28], stor[10]
+  08d54  jmp_cmp >= 512000, stor[12], @0x8d74
+  08d68  add stor[29], stor[12]
+L08d74:
+  08d74  call 33 scriptCameraSetViewpoint 7, stor[10], stor[11], stor[12], var[59]
+  08d90  return 
+L08d94:  ; camera 199
+  08d94  call 34 scriptCameraSetRefpoint 0, 589824, -256000, 0, 0
+  08db4  call 33 scriptCameraSetViewpoint 5, 166400, 76800, 1542656, 0
+  08dd8  call 35 scriptCameraMoveViewpoint 5, 847360, 25600, 1542656, 0, 120, 10, 0
+  08e08  mov 0, var[44]
+  08e14  return 
+L08e18:  ; camera 200
+  08e18  call 34 scriptCameraSetRefpoint 0, 589824, -647680, 0, 0
+  08e38  call 33 scriptCameraSetViewpoint 5, 836096, 1019136, 1320448, 0
+  08e5c  call 40 scriptCameraAccelerateRefpoint 0, 589824, -391680, 0, 60, 1, 0, 0, 0
+  08e90  call 35 scriptCameraMoveViewpoint 5, 217600, 1019136, 1320448, 0, 120, 1, 0
+  08ec0  mov 0, var[44]
+  08ecc  return 
+L08ed0:  ; camera 201
+  08ed0  return 
+L08ed4:  ; camera 202
+  08ed4  return 
+L08ed8:  ; camera 203
+  08ed8  return 
+L08edc:  ; camera 204
+  08edc  return 
+L08ee0:  ; camera 205
+  08ee0  return 
+L08ee4:  ; camera 206
+  08ee4  return 
+L08ee8:  ; camera 207
+  08ee8  return 
+L08eec:  ; camera 208
+  08eec  return 
+L08ef0:  ; camera 209
+  08ef0  return 
+L08ef4:  ; camera 210
+  08ef4  return 
+L08ef8:
+  08ef8  .word 0x000000d4
+L08f04:  ; camera 211
+  08f04  rand 3, stor[18]
+  08f14  mov @0x8ef8[stor[18]], var[44]
+  08f20  mov 0, var[88]
+  08f2c  return 
+L08f30:
+  08f30  entry 0 -> L08f54
+  08f34  entry 1 -> L09018
+L08f38:  ; camera 212
+  08f38  mov var[88], stor[18]
+  08f44  gosub_table stor[18], @0x8f30
+  08f50  return 
+L08f54:
+  08f54  call 34 scriptCameraSetRefpoint 0, 60416, -185344, -25600, 0
+  08f7c  call 33 scriptCameraSetViewpoint 0, 1417216, -714752, -1263360, 0
+  08fa4  call 35 scriptCameraMoveViewpoint 1, 0, 57600, 2026496, 0, 240, 1, 0
+  08fd8  call 36 scriptCameraMoveRefpoint 0, 60416, -1075200, -25600, 0, 240, 1, 0
+  0900c  incr var[88]
+  09014  return 
+L09018:
+  09018  return 
+L0901c:
+  0901c  entry 0 -> L09040
+  09020  entry 1 -> L090ac
+L09024:  ; camera 213
+  09024  mov var[88], stor[18]
+  09030  gosub_table stor[18], @0x901c
+  0903c  return 
+L09040:
+  09040  call 34 scriptCameraSetRefpoint 0, 0, 0, 0, 0
+  0905c  call 33 scriptCameraSetViewpoint 0, 0, -2560000, -128000, 0
+  09080  mov 5120, stor[28]
+  09090  mov 15360, stor[29]
+  090a0  incr var[88]
+  090a8  return 
+L090ac:
+  090ac  call 42 scriptCalculateCameraValue 0, 1, 0, 0, stor[10]
+  090d4  call 42 scriptCalculateCameraValue 0, 1, 1, 0, stor[11]
+  090fc  call 42 scriptCalculateCameraValue 0, 1, 2, 0, stor[12]
+  09124  shl 8, stor[10]
+  09134  shl 8, stor[11]
+  09144  shl 8, stor[12]
+  09154  add stor[28], stor[10]
+  09160  jmp_cmp <= 4608000, stor[12], @0x9180
+  09174  add stor[29], stor[12]
+L09180:
+  09180  call 33 scriptCameraSetViewpoint 1, stor[10], stor[11], stor[12], 0
+  0919c  return 
+L091a0:
+  091a0  entry 0 -> L091c4
+  091a4  entry 1 -> L0923c
+L091a8:  ; camera 214
+  091a8  mov var[88], stor[18]
+  091b4  gosub_table stor[18], @0x91a0
+  091c0  return 
+L091c4:
+  091c4  call 34 scriptCameraSetRefpoint 0, 640000, -256000, 0, 0
+  091e8  call 33 scriptCameraSetViewpoint 0, -189440, -373760, -790272, 0
+  09210  mov 5120, stor[28]
+  09220  mov 5120, stor[29]
+  09230  incr var[88]
+  09238  return 
+L0923c:
+  0923c  call 42 scriptCalculateCameraValue 0, 5, 0, 0, stor[10]
+  09264  call 42 scriptCalculateCameraValue 0, 5, 1, 0, stor[11]
+  0928c  call 42 scriptCalculateCameraValue 0, 5, 2, 0, stor[12]
+  092b4  shl 8, stor[10]
+  092c4  shl 8, stor[11]
+  092d4  shl 8, stor[12]
+  092e4  add stor[28], stor[10]
+  092f0  jmp_cmp <= 2048000, stor[12], @0x9310
+  09304  add stor[29], stor[12]
+L09310:
+  09310  call 33 scriptCameraSetViewpoint 5, stor[10], stor[11], stor[12], 0
+  0932c  return 
+L09330:  ; camera 215
+  09330  return 
+L09334:  ; camera 216
+  09334  return 
+L09338:  ; camera 217
+  09338  return 
+L0933c:  ; camera 218
+  0933c  return 
+L09340:  ; camera 219
+  09340  return 
+L09344:  ; camera 220
+  09344  return 
+L09348:  ; camera 221
+  09348  return 
+L0934c:  ; camera 222
+  0934c  return 
+L09350:  ; camera 223
+  09350  return 
+L09354:  ; camera 224
+  09354  return 
+L09358:  ; camera 225
+  09358  return 
+L0935c:
+  0935c  mov var[90], stor[28]
+  09368  mov @0x9754[stor[28]], stor[28]
+  09374  mov var[46][stor[28]], stor[28]
+  09380  mul 3, stor[28]
+  09390  mov @0x3cd4[stor[28]], stor[10]
+  0939c  mov @0x4184[stor[28]], stor[13]
+  093a8  incr stor[28]
+  093b0  mov @0x3cd4[stor[28]], stor[11]
+  093bc  mov @0x4184[stor[28]], stor[14]
+  093c8  incr stor[28]
+  093d0  mov @0x3cd4[stor[28]], stor[12]
+  093dc  mov @0x4184[stor[28]], stor[15]
+  093e8  shl 8, stor[10]
+  093f8  shl 8, stor[11]
+  09408  shl 8, stor[12]
+  09418  call 39 scriptCameraAccelerateViewpoint 0, stor[10], stor[11], stor[12], stor[30], 1, 0, 0, 0
+  09454  shl 8, stor[13]
+  09464  shl 8, stor[14]
+  09474  shl 8, stor[15]
+  09484  call 40 scriptCameraAccelerateRefpoint 0, stor[13], stor[14], stor[15], stor[30], 1, 0, 0, 0
+  094c0  return 
+L094c4:
+  094c4  mov var[90], stor[28]
+  094d0  mov @0x9754[stor[28]], stor[28]
+  094dc  mov var[46][stor[28]], stor[28]
+  094e8  mul 3, stor[28]
+  094f8  mov @0x3cd4[stor[28]], stor[10]
+  09504  mov @0x4184[stor[28]], stor[13]
+  09510  incr stor[28]
+  09518  mov @0x3cd4[stor[28]], stor[11]
+  09524  mov @0x4184[stor[28]], stor[14]
+  09530  incr stor[28]
+  09538  mov @0x3cd4[stor[28]], stor[12]
+  09544  mov @0x4184[stor[28]], stor[15]
+  09550  return 
+L09554:
+  09554  call 42 scriptCalculateCameraValue 0, 0, 0, 0, stor[16]
+  0957c  sub stor[10], stor[16]
+  09588  abs stor[16]
+  09590  jmp_cmp <= 800, stor[16], @0x9744
+  095a4  call 42 scriptCalculateCameraValue 0, 0, 1, 0, stor[16]
+  095cc  sub stor[11], stor[16]
+  095d8  abs stor[16]
+  095e0  jmp_cmp <= 800, stor[16], @0x9744
+  095f4  call 42 scriptCalculateCameraValue 0, 0, 2, 0, stor[16]
+  0961c  sub stor[12], stor[16]
+  09628  abs stor[16]
+  09630  jmp_cmp <= 800, stor[16], @0x9744
+  09644  call 42 scriptCalculateCameraValue 1, 0, 0, 0, stor[16]
+  0966c  sub stor[13], stor[16]
+  09678  abs stor[16]
+  09680  jmp_cmp <= 800, stor[16], @0x9744
+  09694  call 42 scriptCalculateCameraValue 1, 0, 1, 0, stor[16]
+  096bc  sub stor[14], stor[16]
+  096c8  abs stor[16]
+  096d0  jmp_cmp <= 800, stor[16], @0x9744
+  096e4  call 42 scriptCalculateCameraValue 1, 0, 2, 0, stor[16]
+  0970c  sub stor[15], stor[16]
+  09718  abs stor[16]
+  09720  jmp_cmp <= 800, stor[16], @0x9744
+  09734  mov 0, stor[28]
+  09740  return 
+L09744:
+  09744  mov 1, stor[28]
+  09750  return 
+L09754:
+  09754  rewind 
+L09764:
+  09764  entry 0 -> L000c0
+  09768  entry 1 -> L000d0
+  0976c  entry 2 -> L00108
+  09770  entry 3 -> L00140
+  09774  entry 4 -> L00178
+  09778  entry 5 -> L001b0
+  0977c  entry 6 -> L001e8
+  09780  entry 7 -> L00220
+  09784  entry 8 -> L00258
+  09788  entry 9 -> L00290
+  0978c  entry 10 -> L002c8
+  09790  entry 11 -> L00300
+  09794  entry 12 -> L00338
+  09798  entry 13 -> L00370
+  0979c  entry 14 -> L003a8
+  097a0  entry 15 -> L003e0
+  097a4  entry 16 -> L00418
+  097a8  entry 17 -> L00450
+  097ac  entry 18 -> L00488
+  097b0  entry 19 -> L004c0
+  097b4  entry 20 -> L004f8
+  097b8  entry 21 -> L00530
+  097bc  entry 22 -> L00568
+  097c0  entry 23 -> L005a0
+  097c4  entry 24 -> L005d8
+  097c8  entry 25 -> L00610
+  097cc  entry 26 -> L00648
+  097d0  entry 27 -> L00680
+  097d4  entry 28 -> L006b8
+  097d8  entry 29 -> L006f0
+  097dc  entry 30 -> L00728
+  097e0  entry 31 -> L00760
+  097e4  entry 32 -> L00798
+  097e8  entry 33 -> L04634
+  097ec  entry 34 -> L04fc4
+  097f0  entry 35 -> L05178
+  097f4  entry 36 -> L054c8
+  097f8  entry 37 -> L054d4
+  097fc  entry 38 -> L054e0
+  09800  entry 39 -> L054e4
+  09804  entry 40 -> L054e8
+  09808  entry 41 -> L054ec
+  0980c  entry 42 -> L054f0
+  09810  entry 43 -> L054f4
+  09814  entry 44 -> L054f8
+  09818  entry 45 -> L054fc
+  0981c  entry 46 -> L05500
+  09820  entry 47 -> L05504
+  09824  entry 48 -> L05508
+  09828  entry 49 -> L0550c
+  0982c  entry 50 -> L05510
+  09830  entry 51 -> L05514
+  09834  entry 52 -> L05518
+  09838  entry 53 -> L0551c
+  0983c  entry 54 -> L05520
+  09840  entry 55 -> L05524
+  09844  entry 56 -> L05528
+  09848  entry 57 -> L0552c
+  0984c  entry 58 -> L05530
+  09850  entry 59 -> L05534
+  09854  entry 60 -> L05538
+  09858  entry 61 -> L0553c
+  0985c  entry 62 -> L05540
+  09860  entry 63 -> L05544
+  09864  entry 64 -> L05548
+  09868  entry 65 -> L0554c
+  0986c  entry 66 -> L05550
+  09870  entry 67 -> L05564
+  09874  entry 68 -> L05890
+  09878  entry 69 -> L05a98
+  0987c  entry 70 -> L05a9c
+  09880  entry 71 -> L05aa0
+  09884  entry 72 -> L05aa4
+  09888  entry 73 -> L05aa8
+  0988c  entry 74 -> L05aac
+  09890  entry 75 -> L05ab0
+  09894  entry 76 -> L05ac8
+  09898  entry 77 -> L05afc
+  0989c  entry 78 -> L05bb0
+  098a0  entry 79 -> L05bb4
+  098a4  entry 80 -> L05bb8
+  098a8  entry 81 -> L05bbc
+  098ac  entry 82 -> L05bd0
+  098b0  entry 83 -> L05c04
+  098b4  entry 84 -> L05cb8
+  098b8  entry 85 -> L05cbc
+  098bc  entry 86 -> L05e04
+  098c0  entry 87 -> L05f04
+  098c4  entry 88 -> L05f40
+  098c8  entry 89 -> L05f58
+  098cc  entry 90 -> L05f68
+  098d0  entry 91 -> L06040
+  098d4  entry 92 -> L06044
+  098d8  entry 93 -> L06048
+  098dc  entry 94 -> L0604c
+  098e0  entry 95 -> L06050
+  098e4  entry 96 -> L06094
+  098e8  entry 97 -> L061e8
+  098ec  entry 98 -> L06398
+  098f0  entry 99 -> L063f4
+  098f4  entry 100 -> L063f8
+  098f8  entry 101 -> L0644c
+  098fc  entry 102 -> L065fc
+  09900  entry 103 -> L06658
+  09904  entry 104 -> L0665c
+  09908  entry 105 -> L066b0
+  0990c  entry 106 -> L069e0
+  09910  entry 107 -> L06a20
+  09914  entry 108 -> L06a24
+  09918  entry 109 -> L06a78
+  0991c  entry 110 -> L06db8
+  09920  entry 111 -> L06e14
+  09924  entry 112 -> L06e18
+  09928  entry 113 -> L06e7c
+  0992c  entry 114 -> L06f90
+  09930  entry 115 -> L0701c
+  09934  entry 116 -> L070f0
+  09938  entry 117 -> L0717c
+  0993c  entry 118 -> L07180
+  09940  entry 119 -> L07248
+  09944  entry 120 -> L072dc
+  09948  entry 121 -> L07370
+  0994c  entry 122 -> L07374
+  09950  entry 123 -> L074d8
+  09954  entry 124 -> L07608
+  09958  entry 125 -> L07764
+  0995c  entry 126 -> L07768
+  09960  entry 127 -> L07898
+  09964  entry 128 -> L079c8
+  09968  entry 129 -> L07b28
+  0996c  entry 130 -> L07b2c
+  09970  entry 131 -> L07b30
+  09974  entry 132 -> L07b34
+  09978  entry 133 -> L07b38
+  0997c  entry 134 -> L07b3c
+  09980  entry 135 -> L07b40
+  09984  entry 136 -> L07b44
+  09988  entry 137 -> L07b48
+  0998c  entry 138 -> L07b4c
+  09990  entry 139 -> L07b50
+  09994  entry 140 -> L07b74
+  09998  entry 141 -> L07ba8
+  0999c  entry 142 -> L07c40
+  099a0  entry 143 -> L07d28
+  099a4  entry 144 -> L07e18
+  099a8  entry 145 -> L07e54
+  099ac  entry 146 -> L07f80
+  099b0  entry 147 -> L08064
+  099b4  entry 148 -> L08154
+  099b8  entry 149 -> L08188
+  099bc  entry 150 -> L0828c
+  099c0  entry 151 -> L08360
+  099c4  entry 152 -> L08510
+  099c8  entry 153 -> L08514
+  099cc  entry 154 -> L08518
+  099d0  entry 155 -> L0851c
+  099d4  entry 156 -> L08520
+  099d8  entry 157 -> L08524
+  099dc  entry 158 -> L08528
+  099e0  entry 159 -> L0852c
+  099e4  entry 160 -> L08530
+  099e8  entry 161 -> L08534
+  099ec  entry 162 -> L08538
+  099f0  entry 163 -> L0853c
+  099f4  entry 164 -> L08540
+  099f8  entry 165 -> L08544
+  099fc  entry 166 -> L08548
+  09a00  entry 167 -> L0854c
+  09a04  entry 168 -> L08550
+  09a08  entry 169 -> L08554
+  09a0c  entry 170 -> L08558
+  09a10  entry 171 -> L0855c
+  09a14  entry 172 -> L08560
+  09a18  entry 173 -> L08564
+  09a1c  entry 174 -> L08568
+  09a20  entry 175 -> L0856c
+  09a24  entry 176 -> L08570
+  09a28  entry 177 -> L08574
+  09a2c  entry 178 -> L08578
+  09a30  entry 179 -> L0857c
+  09a34  entry 180 -> L08580
+  09a38  entry 181 -> L08584
+  09a3c  entry 182 -> L08588
+  09a40  entry 183 -> L0858c
+  09a44  entry 184 -> L08590
+  09a48  entry 185 -> L08594
+  09a4c  entry 186 -> L08598
+  09a50  entry 187 -> L0859c
+  09a54  entry 188 -> L085a0
+  09a58  entry 189 -> L085a4
+  09a5c  entry 190 -> L085a8
+  09a60  entry 191 -> L085ac
+  09a64  entry 192 -> L085b0
+  09a68  entry 193 -> L085b4
+  09a6c  entry 194 -> L085b8
+  09a70  entry 195 -> L085d0
+  09a74  entry 196 -> L08668
+  09a78  entry 197 -> L08a10
+  09a7c  entry 198 -> L08b88
+  09a80  entry 199 -> L08d94
+  09a84  entry 200 -> L08e18
+  09a88  entry 201 -> L08ed0
+  09a8c  entry 202 -> L08ed4
+  09a90  entry 203 -> L08ed8
+  09a94  entry 204 -> L08edc
+  09a98  entry 205 -> L08ee0
+  09a9c  entry 206 -> L08ee4
+  09aa0  entry 207 -> L08ee8
+  09aa4  entry 208 -> L08eec
+  09aa8  entry 209 -> L08ef0
+  09aac  entry 210 -> L08ef4
+  09ab0  entry 211 -> L08f04
+  09ab4  entry 212 -> L08f38
+  09ab8  entry 213 -> L09024
+  09abc  entry 214 -> L091a8
+  09ac0  entry 215 -> L09330
+  09ac4  entry 216 -> L09334
+  09ac8  entry 217 -> L09338
+  09acc  entry 218 -> L0933c
+  09ad0  entry 219 -> L09340
+  09ad4  entry 220 -> L09344
+  09ad8  entry 221 -> L09348
+  09adc  entry 222 -> L0934c
+  09ae0  entry 223 -> L09350
+  09ae4  entry 224 -> L09354
+  09ae8  entry 225 -> L09358
+  09aec  entry 226 -> L04b9c
+  09af0  entry 227 -> L048dc
+  09af4  entry 228 -> L007d0
+  09af8  entry 229 -> L00808
+  09afc  entry 230 -> L00840
+  09b00  entry 231 -> L00878
+  09b04  entry 232 -> L008b0
+  09b08  entry 233 -> L008e8
+  09b0c  entry 234 -> L00920
+  09b10  entry 235 -> L00958
+  09b14  entry 236 -> L00990
+L09b18:
+  09b18  mov 0, stor[29]
+  09b24  mov 0, stor[28]
+L09b30:
+  09b30  mov var[52][stor[29]], stor[30]
+  09b3c  call 169 scriptGetBentStat stor[30], 63, stor[31]
+  09b4c  jmp_cmp <= stor[31], stor[28], @0x9b68
+  09b5c  mov stor[31], stor[28]
+L09b68:
+  09b68  incr stor[29]
+  09b70  jmp_cmp > var[53], stor[29], @0x9b30
+  09b80  return 
